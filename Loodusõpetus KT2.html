@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loodusõpetus KT2</title>
+<meta name="claude:search" content="Interaktiivne loodusõpetuse õppeleht kontrolltööks 'Ainete ja kehade mitmekesisus': kehad ja ained, aatomi ehitus, keemilised elemendid ja valemid, lihtained, liitained ja segud, ainete omadused, lahused ning massi ja massiprotsendi arvutused. Sisaldab aatomiehitajat, molekulmassi kalkulaatorit, sorteerimisharjutust, teste ja hinnatavat proovikontrolltööd. Näeb välja nagu perioodilisustabeli ruutudega laborivihik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sõbralik ja selge, 7. klassi õpilasele; IDEA: laborivihik, kus iga teema on nagu perioodilisustabeli ruut
+   PICTURE: suur planetaarne aatom tiirlevate elektronidega + töötav aatomiehitaja; COLOUR: valge/tume laud, sügav sinine tint, prootonipunane aktsent, elektronisinine
+   TYPE: Lexend pealkirjad + Nunito Sans tekst; LAYOUT: täislaiusega ribad, teemakaardid, harjutused kaartidena, proovitöö "paberil" */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#0f1220);--ink:light-dark(#151a33,#e6e8f4);--mut:light-dark(#545b78,#a3a9c6);--deep:light-dark(#2340a8,#8ea6ff);--soft:light-dark(#eef1fb,#181d33);--sand:light-dark(#fff4e6,#2a2418);--card:light-dark(#fff,#161b2e);--line:light-dark(#d9ddee,#2c3352);--p:#e4473c;--n:#8b8f9c;--e:#2f7be0;--acc:#e4473c;--ok:light-dark(#1d8a4a,#5fd08e);--bad:light-dark(#c8352a,#ff7f73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft);font-family:Lexend;font-weight:600}td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);color:var(--ink);padding:8px 16px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--deep);color:var(--bg);font-weight:700}
+input[type=text],input[type=number]{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+sub{font-size:.7em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--soft)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);color:var(--deep)}.hero p{max-width:34em}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mut);margin-bottom:14px}
+.hero svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
+.orb{transform-origin:200px 200px;animation:spin 9s linear infinite}.orb2{animation-duration:14s;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:700}.nav a:hover{background:var(--soft)}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="tag">Kontrolltöö 2 · õpik lk 28–39 ja 50–51</span>
+   <h1>Loodusõpetus: ainete ja kehade mitmekesisus</h1>
+   <p>Aatomid, elemendid, valemid, segud, lahused ja arvutused. Iga teema lõpus on küsimused avatavate vastustega. Lehel saab ehitada aatomeid, arvutada molekulmassi ja massiprotsenti, teha teste ja lõpuks proovikontrolltöö.</p>
+   <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a href="#ehitaja"><button class="btn">Ehita aatom</button></a><a href="#proov"><button>Proovikontrolltöö</button></a></p>
+  </div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="Aatomi planetaarne mudel: tuumas prootonid ja neutronid, ümber tiirlevad elektronid">
+   <circle cx="200" cy="200" r="70" fill="none" stroke="var(--line)" stroke-width="3"/>
+   <circle cx="200" cy="200" r="140" fill="none" stroke="var(--line)" stroke-width="3"/>
+   <circle cx="200" cy="200" r="40" fill="var(--deep)" opacity=".08"/>
+   <g stroke="#0003" stroke-width="1.5">
+    <circle cx="188" cy="190" r="13" fill="var(--p)"/><circle cx="212" cy="188" r="13" fill="var(--n)"/><circle cx="200" cy="206" r="13" fill="var(--p)"/><circle cx="182" cy="212" r="13" fill="var(--n)"/><circle cx="218" cy="210" r="13" fill="var(--p)"/><circle cx="200" cy="184" r="13" fill="var(--n)"/>
+   </g>
+   <g class="orb"><circle cx="270" cy="200" r="10" fill="var(--e)"/><circle cx="130" cy="200" r="10" fill="var(--e)"/></g>
+   <g class="orb orb2"><circle cx="340" cy="200" r="10" fill="var(--e)"/><circle cx="60" cy="200" r="10" fill="var(--e)"/><circle cx="200" cy="60" r="10" fill="var(--e)"/><circle cx="200" cy="340" r="10" fill="var(--e)"/></g>
+   <g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="700" fill="var(--ink)">
+    <text x="236" y="250">tuum</text><text x="290" y="96">elektronkate</text>
+   </g>
+  </svg>
+ </div>
+</header>
+<nav class="nav scroll" aria-label="Teemad"><a href="#t1">1 Kehad ja ained</a><a href="#t2">2 Aatom</a><a href="#ehitaja">Aatomiehitaja</a><a href="#t3">3 Elemendid ja valemid</a><a href="#t4">4 Segud</a><a href="#t5">5 Omadused</a><a href="#t6">6 Lahused</a><a href="#t7">7 Arvutused</a><a href="#harj">Harjutused</a><a href="#proov">Proovitöö</a><a href="#kordamine">Kordamisleht</a><a href="#videod">Videod</a></nav>
+
+<style>
+.sec{border-top:6px solid var(--c,var(--deep))}
+.num{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:8px;background:var(--c,var(--deep));color:#fff;font-size:.7em;vertical-align:.12em;margin-right:.3em}
+.lead{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card>svg{display:block;width:100%;height:120px;background:var(--soft);border-radius:12px;margin-bottom:12px}
+.card h3{margin-bottom:4px}.card p{margin:0;color:var(--mut)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:700px){.vs{grid-template-columns:1fr}}
+.note{background:var(--sand);border-radius:14px;padding:14px 18px;margin:18px 0}.note b{color:var(--deep)}
+.big{font-family:Lexend;font-size:clamp(20px,3vw,26px);text-align:center;background:var(--card);border:2px dashed var(--deep);border-radius:14px;padding:16px;margin:18px 0}
+.quiz{margin-top:28px;background:var(--soft);border-radius:18px;padding:18px}.quiz h3{color:var(--deep)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;justify-content:space-between;min-height:44px}
+summary::after{content:"Vaata vastust";flex:none;font-weight:400;font-size:14px;color:var(--deep);border:1px solid var(--deep);border-radius:999px;padding:2px 10px;align-self:center}
+details[open] summary::after{content:"Peida"}
+details p{margin:0;padding:0 16px 14px;color:var(--ok);font-weight:700}
+</style>
+<section class="band sec" id="t1">
+ <div class="wrap">
+  <h2><span class="num">1</span>Kehad, ained ja aineosakesed</h2>
+  <div class="grid">
+   <div class="card"><svg viewBox="0 0 200 120"><ellipse cx="62" cy="58" rx="26" ry="34" fill="#b7bcc8" stroke="#7b8090" stroke-width="3"/><rect x="58" y="88" width="9" height="26" rx="4" fill="#9ca1ae" transform="rotate(0)"/><text x="104" y="54" font-size="15" font-weight="700" fill="var(--ink)" font-family="Nunito Sans">keha: lusikas</text><text x="104" y="78" font-size="15" fill="var(--mut)" font-family="Nunito Sans">materjal: teras</text></svg><h3>Keha</h3><p>Uuritav objekt, millel on mõõtmed ja mass. Nt lusikas, tool.</p></div>
+   <div class="card"><svg viewBox="0 0 200 120"><rect x="40" y="30" width="120" height="60" rx="6" fill="#c89a5a"/><path d="M40 46h120M40 62h120M40 78h120" stroke="#a37a40" stroke-width="2"/><text x="100" y="112" text-anchor="middle" font-size="14" fill="var(--mut)" font-family="Nunito Sans">puit, teras, plast…</text></svg><h3>Aine ja materjal</h3><p><b>Aine</b> on see, millest keha koosneb. <b>Materjal</b> on aine või segu, millest midagi valmistatakse.</p></div>
+   <div class="card"><svg viewBox="0 0 200 120"><circle cx="40" cy="60" r="18" fill="var(--p)"/><text x="40" y="66" text-anchor="middle" fill="#fff" font-weight="700" font-family="Lexend">O</text><text x="40" y="104" text-anchor="middle" font-size="13" fill="var(--mut)" font-family="Nunito Sans">aatom</text><circle cx="120" cy="60" r="18" fill="var(--p)"/><circle cx="96" cy="44" r="11" fill="#e7e9f0" stroke="#999"/><circle cx="144" cy="44" r="11" fill="#e7e9f0" stroke="#999"/><text x="120" y="104" text-anchor="middle" font-size="13" fill="var(--mut)" font-family="Nunito Sans">molekul H₂O</text></svg><h3>Aatom ja molekul</h3><p><b>Aatom</b> on üliväike aineosake. <b>Molekul</b> koosneb kahest või enamast omavahel seotud aatomist.</p></div>
+   <div class="card"><svg viewBox="0 0 200 120"><g id="kr" fill="#8d8f99"></g></svg><h3>Kristall</h3><p>Osakeste korrapärane paigutus, nt raua kristall.</p></div>
+  </div>
+  <p><b>Nähtus</b> on muutus looduses, nt jää sulamine või vee aurustumine.</p>
+  <h3>Mudelid</h3>
+  <div class="vs">
+   <div><p><b>Mudel</b> on tegelikkuse lihtsustatud kujutis. <b>Keramudel</b> kujutab aatomit kerana, <b>planetaarne mudel</b> näitab tuuma ja elektronkatet.</p></div>
+   <div class="note" style="margin:0"><b>Eelis:</b> aitab nähtamatut ette kujutada ja ehitust mõista.<br><b>Piirang:</b> värvid, mõõtkava ja elektronide ringjooned ei vasta päriselt tegelikkusele.</div>
+  </div>
+  <div class="quiz" data-q="t1"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<section class="band sec" id="t2" style="--c:var(--p)">
+ <div class="wrap">
+  <h2><span class="num">2</span>Aatomi ehitus</h2>
+  <p class="lead">Aatom koosneb <b>aatomituumast</b> ja <b>elektronkattest</b>. Tuum on väike ja tihe – sinna on koondunud peaaegu kogu aatomi mass.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Osake</th><th>Asukoht</th><th class="r">Laeng</th><th class="r">Mass (amü)</th></tr></thead><tbody>
+   <tr><td><b style="color:var(--p)">● Prooton</b></td><td>Tuum</td><td class="r">+1</td><td class="r">1</td></tr>
+   <tr><td><b style="color:var(--n)">● Neutron</b></td><td>Tuum</td><td class="r">0</td><td class="r">1</td></tr>
+   <tr><td><b style="color:var(--e)">● Elektron</b></td><td>Elektronkate</td><td class="r">−1</td><td class="r">0,0005</td></tr></tbody></table></div>
+  <div class="note"><b>Neutraalses aatomis</b> on prootoneid ja elektrone võrdselt. Aatomi läbimõõt on keskmiselt 0,1 nm. Kui tuum oleks mustikasuurune, oleks aatom umbes jalgpalliväljaku suurune.</div>
+  <div class="quiz" data-q="t2"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px)}
+.ab svg{width:100%;height:auto;max-width:420px;display:block;margin:0 auto}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 44px 2.6em 44px;gap:8px 10px;align-items:center;margin-bottom:16px}
+.ctl b{font-variant-numeric:tabular-nums;font-size:22px;font-family:Lexend;text-align:center;min-width:2em}
+.ctl button{width:44px;padding:0;font-size:22px;font-weight:700}
+.dot{width:16px;height:16px;border-radius:50%}
+.tile{display:inline-grid;grid-template-rows:auto auto auto;border:3px solid var(--deep);border-radius:12px;padding:8px 14px;text-align:center;min-width:120px;background:var(--soft)}
+.tile .z{font-size:14px;text-align:left}.tile .s{font-family:Lexend;font-size:44px;line-height:1;color:var(--deep)}.tile .nm{font-weight:700}
+.facts{margin-top:12px;font-size:16px}.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}.facts span:last-child{font-weight:700;white-space:nowrap}
+@media(max-width:760px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ehitaja" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Aatomiehitaja</h2>
+  <p class="lead">Lisa ja eemalda osakesi. Prootonite arv määrab, mis elemendiga on tegu (elemendid 1–20).</p>
+  <div class="ab">
+   <svg viewBox="0 0 400 400" id="abSvg" role="img" aria-label="Ehitatud aatomi mudel"></svg>
+   <div>
+    <div class="ctl">
+     <span class="dot" style="background:var(--p)"></span><span>Prootonid</span><button data-k="p" data-d="-1" aria-label="Vähem prootoneid">−</button><b id="vp"></b><button data-k="p" data-d="1" aria-label="Rohkem prootoneid">+</button>
+     <span class="dot" style="background:var(--n)"></span><span>Neutronid</span><button data-k="n" data-d="-1" aria-label="Vähem neutroneid">−</button><b id="vn"></b><button data-k="n" data-d="1" aria-label="Rohkem neutroneid">+</button>
+     <span class="dot" style="background:var(--e)"></span><span>Elektronid</span><button data-k="e" data-d="-1" aria-label="Vähem elektrone">−</button><b id="ve"></b><button data-k="e" data-d="1" aria-label="Rohkem elektrone">+</button>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="tile"><span class="z" id="tz"></span><span class="s" id="ts"></span><span class="nm" id="tn"></span></div><p id="abMsg" style="margin:0;flex:1 1 180px"></p></div>
+    <div class="facts" id="abF"></div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button data-pre="1,0,1">Vesinik</button><button data-pre="6,6,6">Süsinik</button><button data-pre="8,8,8">Hapnik</button><button data-pre="11,12,11">Naatrium</button></p>
+   </div>
+  </div>
+  <p style="color:var(--mut);font-size:15px">Mudel on lihtsustatud: päriselt ei tiirle elektronid ringjoontel ning tuum on aatomiga võrreldes palju-palju väiksem.</p>
+ </div>
+</section>
+
+<style>
+.ptab{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:18px 0}
+.el{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;align-items:start}
+.el .z{font-size:13px;color:var(--mut)}.el .m{font-size:13px;color:var(--mut);text-align:right}.el .s{grid-column:1/3;font-family:Lexend;font-size:32px;line-height:1.1;color:var(--deep)}.el .nm{grid-column:1/3;font-size:14px;font-weight:700}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0}
+.calc .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.calc .out{margin-top:12px;font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{border-color:var(--line);min-width:64px}
+</style>
+<section class="band sec" id="t3">
+ <div class="wrap">
+  <h2><span class="num">3</span>Keemilised elemendid ja valemid</h2>
+  <p class="lead"><b>Keemiline element</b> on kindla prootonite arvuga aatomite liik. <b>Aatomnumber = prootonite arv.</b> Perioodilisustabelis on <b>7 perioodi</b> (rida) ja <b>18 rühma</b> (veergu). Tähise esimene täht on suur, teine väike: Cl, mitte CL.</p>
+  <div class="ptab" id="ptab"></div>
+  <p style="color:var(--mut);font-size:15px">Igas ruudus: üleval vasakul aatomnumber, paremal aatommass (u).</p>
+  <h3>Aine valem</h3>
+  <p>Valem näitab, millised elemendid on aines ja mitu aatomit on molekulis (või nende suhet kristallis). <b>Indeks</b> on väike number tähise järel. Arvu 1 ei kirjutata.</p>
+  <div class="grid">
+   <div class="card"><h3>H<sub>2</sub>O</h3><p>2 vesiniku- + 1 hapnikuaatom</p></div>
+   <div class="card"><h3>CO<sub>2</sub></h3><p>1 süsiniku- + 2 hapnikuaatomit</p></div>
+   <div class="card"><h3>NaCl</h3><p>Naatriumi ja kloori suhe 1 : 1</p></div>
+   <div class="card"><h3>N<sub>2</sub></h3><p>2 lämmastikuaatomit</p></div>
+  </div>
+  <div class="calc">
+   <h3>Valemilugeja ja molekulmassi kalkulaator</h3>
+   <div class="row"><label for="fIn"><b>Valem:</b></label><input type="text" id="fIn" value="CH4" autocomplete="off" spellcheck="false" style="width:10em"><span style="color:var(--mut);font-size:15px">Kirjuta nt H2O, CO2, NH3</span></div>
+   <div class="chips" id="fChips"></div>
+   <div class="out" id="fOut" aria-live="polite"></div>
+  </div>
+  <div class="quiz" data-q="t3"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<style>
+.mix{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:20px 0}
+.mix .card svg{height:130px}
+</style>
+<section class="band sec" id="t4" style="--c:#2a9d6f">
+ <div class="wrap">
+  <h2><span class="num">4</span>Lihtained, liitained ja segud</h2>
+  <div class="mix">
+   <div class="card"><svg viewBox="0 0 200 130" id="m1"></svg><h3>Lihtaine</h3><p>Ühe elemendi aatomitest. Nt hapnik O<sub>2</sub>, kuld Au, raud Fe.</p></div>
+   <div class="card"><svg viewBox="0 0 200 130" id="m2"></svg><h3>Liitaine</h3><p>Kahe või enama elemendi aatomitest. Nt vesi H<sub>2</sub>O, keedusool NaCl, süsihappegaas CO<sub>2</sub>.</p></div>
+   <div class="card"><svg viewBox="0 0 200 130" id="m3"></svg><h3>Segu</h3><p>Vähemalt kaks erinevat ainet. Nt õhk, merevesi, graniit.</p></div>
+  </div>
+  <div class="note"><b>Puhas aine</b> = ainult üks aine (lihtaine või liitaine). Destilleeritud vesi on puhas aine <i>ja</i> liitaine: see on üks aine, kuid koosneb kahest elemendist.</div>
+  <h3>Kivimid ja mineraalid</h3>
+  <p><b>Mineraal</b> on kindla keemilise koostisega tahke aine. <b>Kivim</b> koosneb enamasti mitmest mineraalist – graniit sisaldab näiteks kvartsi, päevakivi ja vilku.</p>
+  <div class="quiz" data-q="t4"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<section class="band sec" id="t5" style="--c:#c4762b">
+ <div class="wrap">
+  <h2><span class="num">5</span>Ainete omadused ja kasutamine</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Omadus</th><th>Selgitus ja näide</th></tr></thead><tbody>
+   <tr><td><b>Värvus</b></td><td>Aine välimus; vask on punakas.</td></tr>
+   <tr><td><b>Tihedus</b></td><td>Mass ruumalaühiku kohta. Sama suur rauatükk on puutükist raskem.</td></tr>
+   <tr><td><b>Sulamistemperatuur</b></td><td>Temperatuur, mille juures tahke aine sulab. Jää sulab 0 °C juures.</td></tr>
+   <tr><td><b>Keemistemperatuur</b></td><td>Temperatuur, mille juures vedelik keeb. Vesi keeb tavarõhul 100 °C juures.</td></tr>
+   <tr><td><b>Soojusjuhtivus</b></td><td>Kui hästi aine soojust edasi kannab. Metall juhib hästi, puit halvasti.</td></tr></tbody></table></div>
+  <div class="vs" style="margin-top:20px">
+   <svg viewBox="0 0 320 200" role="img" aria-label="Pott pliidil: metallist pott juhib soojust, plastist käepide ei juhi" style="width:100%;height:auto;background:var(--soft);border-radius:16px">
+    <rect x="70" y="160" width="160" height="14" rx="4" fill="#555"/>
+    <g fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"><path d="M100 156q6-8 0-16M150 156q6-8 0-16M200 156q6-8 0-16"/></g>
+    <path d="M80 80h140v66q0 10-10 10H90q-10 0-10-10Z" fill="#a9b0bd" stroke="#6f7684" stroke-width="3"/>
+    <rect x="220" y="86" width="80" height="16" rx="8" fill="#2b2b2b"/>
+    <path d="M110 70q8-14 0-26M150 70q8-14 0-26M190 70q8-14 0-26" stroke="var(--mut)" stroke-width="3" fill="none" opacity=".6"/>
+    <g font-family="Nunito Sans,sans-serif" font-size="14" font-weight="700" fill="var(--ink)"><text x="96" y="122">metall</text><text x="226" y="126">plast</text><text x="12" y="30">juhib hästi</text><text x="214" y="146">juhib halvasti</text></g>
+   </svg>
+   <div>
+    <h3>Omadused määravad kasutusala</h3>
+    <ul><li><b>Pott</b> on metallist, et soojus jõuaks toiduni.</li><li><b>Käepide</b> on plastist või puidust – need juhivad soojust halvasti.</li><li><b>Vahtplast</b> sobib soojustamiseks.</li><li><b>Graniit</b> sobib treppideks oma kõvaduse tõttu.</li></ul>
+    <p><b>Looduslikud materjalid:</b> puit, savi, siid.<br><b>Tehislikud materjalid:</b> plast, klaas.</p>
+   </div>
+  </div>
+  <p style="color:var(--mut);font-size:15px">Selle teema selgitused täiendavad õpetaja õpiväljundeid – töövihiku materjal polnud kättesaadav.</p>
+  <div class="quiz" data-q="t5"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<style>
+.dis{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.dis svg{width:100%;height:auto}.dis .ar{font-size:32px;color:var(--acc)}
+.dis figcaption{text-align:center;font-weight:700;color:var(--mut)}.dis figure{margin:0}
+</style>
+<section class="band sec" id="t6" style="--c:var(--e)">
+ <div class="wrap">
+  <h2><span class="num">6</span>Lahused ja lahustumine</h2>
+  <p class="lead"><b>Lahus</b> on ühtlane segu. <b>Lahusti</b> on aine, milles teine aine lahustub. <b>Lahustuv aine</b> lahustub lahustis.</p>
+  <div class="big">LAHUSTI + LAHUSTUV AINE = LAHUS</div>
+  <div class="dis">
+   <figure><svg viewBox="0 0 200 180" id="d1"></svg><figcaption>Enne lahustumist</figcaption></figure>
+   <span class="ar">→</span>
+   <figure><svg viewBox="0 0 200 180" id="d2"></svg><figcaption>Pärast lahustumist</figcaption></figure>
+  </div>
+  <p>Suhkru molekulid eralduvad kristallist ja jaotuvad vee molekulide vahele. <b>Suhkur ei kao ära.</b> Lahustunud aine võib olla tahke, vedel või gaasiline.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Lahus</th><th>Lahusti</th><th>Lahustunud aine</th></tr></thead><tbody>
+   <tr><td><b>Soolavesi</b></td><td>Vesi</td><td>Sool</td></tr><tr><td><b>Suhkruvesi</b></td><td>Vesi</td><td>Suhkur</td></tr><tr><td><b>Äädikas</b></td><td>Vesi</td><td>Äädikhape</td></tr><tr><td><b>Gaseeritud vesi</b></td><td>Vesi</td><td>Süsihappegaas</td></tr></tbody></table></div>
+  <div class="note"><b>Miks lahused olulised on?</b> Kalad hingavad vees lahustunud hapnikku, taimed omastavad vees lahustunud mineraalaineid, veri transpordib lahustunud aineid.</div>
+  <div class="quiz" data-q="t6"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<style>
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.pc svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.pc label{display:block;font-weight:700;margin-top:10px}.pc input[type=range]{width:100%;accent-color:var(--deep);height:40px}
+.res{font-family:Lexend;font-size:clamp(22px,3.4vw,30px);color:var(--deep)}
+@media(max-width:700px){.pc{grid-template-columns:1fr}}
+.prob{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}
+.prob span.q{flex:1 1 260px}.prob input{width:6em}
+</style>
+<section class="band sec" id="t7" style="--c:#7b4fc4">
+ <div class="wrap">
+  <h2><span class="num">7</span>Mass ja arvutused</h2>
+  <div class="vs">
+   <div>
+    <p><b>Mass (m)</b> näitab, kui palju ainet kehas on. Põhiühik on <b>kg</b>. Massi mõõdetakse kaaluga.</p>
+    <p><b>Kaal</b> on jõud, millega keha mõjutab alust või riputusvahendit; ühik <b>N</b>. Kuul on kaal umbes 6 korda väiksem, <b>mass jääb samaks</b>.</p>
+   </div>
+   <div class="scroll"><table><tbody><tr><td>1 t</td><td class="r">1000 kg</td></tr><tr><td>1 kg</td><td class="r">1000 g</td></tr><tr><td>1 g</td><td class="r">1000 mg</td></tr></tbody></table></div>
+  </div>
+  <h3 style="margin-top:24px">Molekulmass</h3>
+  <p>Liida molekulis olevate aatomite aatommassid. H = 1, C = 12, N = 14, O = 16.</p>
+  <div class="vs"><div class="big" style="margin:0">H<sub>2</sub>O: 2 × 1 + 16 = 18</div><div class="big" style="margin:0">CO<sub>2</sub>: 12 + 2 × 16 = 44</div></div>
+  <p>Arvutada saad ka <a href="#t3">valemi kalkulaatoriga</a>.</p>
+  <h3 style="margin-top:24px">Lahuse massiprotsent</h3>
+  <div class="big">P = lahustunud aine mass : lahuse kogumass × 100%</div>
+  <div class="note"><b>Tähelepanu!</b> Jagada tuleb <b>lahuse</b> massiga (aine + vesi), mitte ainult vee massiga. Näide: 20 g suhkrut + 80 g vett = 100 g lahust → 20 : 100 × 100% = 20%.</div>
+  <div class="calc pc">
+   <svg viewBox="0 0 200 220" role="img" aria-label="Keeduklaas lahusega"><path d="M40 20v170q0 14 14 14h92q14 0 14-14V20" fill="none" stroke="var(--mut)" stroke-width="5"/><rect id="liq" x="44" y="100" width="112" height="100" rx="8" fill="var(--e)" opacity=".35"/><g id="sug"></g></svg>
+   <div>
+    <h3>Proovi kalkulaatorit</h3>
+    <label for="pa">Suhkrut: <span id="paV"></span> g</label><input type="range" id="pa" min="0" max="100" value="20">
+    <label for="pw">Vett: <span id="pwV"></span> g</label><input type="range" id="pw" min="10" max="300" value="80">
+    <p id="pOut" style="margin:10px 0 0"></p>
+   </div>
+  </div>
+  <div class="calc">
+   <h3>Harjuta ise</h3>
+   <div id="probs"></div>
+  </div>
+  <h3>Usaldusväärne info</h3>
+  <p>Kontrolli <b>autorit</b>, <b>põhjendusi</b> ja <b>teisi allikaid</b>. Õpik või ülikooli õppematerjal on üldjuhul usaldusväärsem kui tundmatu inimese kommentaar.</p>
+  <div class="quiz" data-q="t7"><h3>Kontrolli ennast</h3></div>
+ </div>
+</section>
+
+<style>
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);margin:22px 0}
+.exh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.score{font-family:Lexend;font-weight:600;color:var(--deep);font-size:18px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item .q{font-weight:700;margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{border-color:var(--line)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:6px;font-size:15px}.fb.g{color:var(--ok)}.fb.b{color:var(--bad)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;max-width:100%}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 20px}
+.g2 .item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+select.right,input.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}select.wrong,input.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+</style>
+<section class="band" id="harj" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Harjutused</h2>
+  <p class="lead">Vastused kontrollitakse kohe. Valede väidete puhul ütle enne selgituse lugemist suuliselt, kuidas oleks õige.</p>
+  <div class="ex"><div class="exh"><h3>Harjutus 1. Õige või vale?</h3><span class="score" id="tfS"></span></div><div id="tf"></div><button id="tfR" style="margin-top:12px">Alusta uuesti</button></div>
+  <div class="ex"><div class="exh"><h3>Harjutus 2. Lihtaine, liitaine või segu?</h3><span class="score" id="grS"></span></div><div class="g2" id="gr"></div><button id="grR" style="margin-top:12px">Alusta uuesti</button></div>
+  <div class="ex"><div class="exh"><h3>Harjutus 3. Milline omadus?</h3><span class="score" id="omS"></span></div><div class="g2" id="om"></div><button id="omR" style="margin-top:12px">Alusta uuesti</button></div>
+  <div class="ex"><div class="exh"><h3>Harjutus 4. Vali õige vastus</h3><span class="score" id="mcS"></span></div><div id="mc"></div><button id="mcR" style="margin-top:12px">Alusta uuesti</button></div>
+ </div>
+</section>
+
+<style>
+#proov{background:var(--deep);color:#fff}#proov .lead{color:#e6ebff}
+.paper{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 10px 30px #0004}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.timer{font-family:Lexend;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.tq{padding:14px 0;border-bottom:1px solid var(--line)}
+.tq .h{display:flex;justify-content:space-between;gap:12px;font-weight:700}.tq .h span{flex:none;color:var(--mut);white-space:nowrap}
+textarea{width:100%;font:inherit;font-size:16px;min-height:60px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);margin-top:8px;resize:vertical}
+.draw{margin-top:8px}.draw canvas{width:100%;max-width:420px;height:260px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;display:block}
+.draw .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.draw .tools button{min-width:44px}.draw .tools button.on{outline:3px solid var(--acc)}
+.ans{display:none;margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 14px}.done .ans{display:block}
+.ans label{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:700}
+.result{display:none;font-family:Lexend;font-size:24px;margin-top:18px;padding:16px;border-radius:14px;background:var(--sand)}.done .result{display:block}
+</style>
+<section class="band" id="proov">
+ <div class="wrap">
+  <h2>Proovikontrolltöö</h2>
+  <p class="lead">Vasta ilma õppematerjalita (vajadusel kasuta perioodilisustabelit). Lõpus näed vastuseid ja märgid punktid ise.</p>
+  <div class="paper" id="paper">
+   <div class="ph"><div><h3 style="margin:0">Loodusõpetus · kontrolltöö 2</h3><span style="color:var(--mut)">12 ülesannet · 24 punkti · soovituslik aeg 25 min</span></div><div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm">25:00</span><button id="tmB">Käivita taimer</button></div></div>
+   <div id="tq"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="fin">Lõpeta töö ja näita vastuseid</button><button id="tRes">Tühjenda</button></div>
+   <div class="result" id="res"></div>
+  </div>
+  <p style="color:#c9d3ff;font-size:15px;margin-top:12px">Punktijaotus (2 p ülesande kohta) ja hindepiirid (90 / 75 / 50 / 20 %) on näidis – õpetaja võib hinnata teisiti.</p>
+ </div>
+</section>
+
+<section class="band" id="kordamine">
+ <div class="wrap">
+  <h2>Kordamisleht</h2>
+  <div class="scroll"><table class="stack" style="max-width:860px"><thead><tr><th>Mõiste</th><th>Pea meeles!</th></tr></thead><tbody id="rev"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vid{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;font-weight:700;min-height:64px}
+.vid:hover{border-color:var(--deep)}.vid i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--p);display:grid;place-items:center}
+.vid i::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+</style>
+<section class="band" id="videod" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Õpetaja soovitatud videod</h2>
+  <div class="vids">
+   <a class="vid" href="https://www.youtube.com/watch?v=JGkmGQ89_SE" target="_blank" rel="noopener"><i></i>Soola lahustumine</a>
+   <a class="vid" href="https://www.youtube.com/watch?v=Ll9HB6PrJLo" target="_blank" rel="noopener"><i></i>Aatomite mikroskoopimine</a>
+   <a class="vid" href="https://www.youtube.com/watch?v=fwjvwoFHTbg" target="_blank" rel="noopener"><i></i>Suhkru lahustumine</a>
+   <a class="vid" href="https://www.youtube.com/watch?v=9FBpdaokLto" target="_blank" rel="noopener"><i></i>Erinevate ainete lahustumine</a>
+  </div>
+  <p style="color:var(--mut);font-size:15px;margin-top:16px">Joonised on lihtsustatud õppemudelid.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fm=s=>String(s).replace(/(\d+)/g,'<sub>$1</sub>');
+
+/* väikesed joonised */
+{let k='';for(let r=0;r<4;r++)for(let c=0;c<7;c++)k+=`<circle cx="${40+c*20}" cy="${24+r*24}" r="9"/>`;$('kr').innerHTML=k}
+const at=(x,y,c,r=11,t='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#0003"/>${t?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Lexend">${t}</text>`:''}`;
+const O2=(x,y)=>at(x,y,'#e4473c',11,'O')+at(x+18,y,'#e4473c',11,'O');
+const H2O=(x,y)=>at(x,y,'#e4473c',11,'O')+at(x-14,y-10,'#c9ccd6',7)+at(x+14,y-10,'#c9ccd6',7);
+const CO2=(x,y)=>at(x-18,y,'#e4473c',10,'O')+at(x,y,'#333',11,'C')+at(x+18,y,'#e4473c',10,'O');
+const N2=(x,y)=>at(x,y,'#2f7be0',11,'N')+at(x+18,y,'#2f7be0',11,'N');
+$('m1').innerHTML=O2(40,40)+O2(120,30)+O2(70,90)+O2(140,96);
+$('m2').innerHTML=H2O(50,50)+H2O(140,40)+H2O(90,100)+H2O(160,104);
+$('m3').innerHTML=N2(30,36)+O2(120,30)+N2(60,96)+CO2(150,96)+N2(100,64);
+function beaker(dis){let s='<path d="M30 20v130q0 12 12 12h116q12 0 12-12V20" fill="none" stroke="var(--mut)" stroke-width="4"/><rect x="34" y="60" width="132" height="98" rx="8" fill="#2f7be0" opacity=".2"/>';
+ let w='';const pts=[[50,80],[80,74],[120,82],[150,76],[60,110],[100,104],[140,112],[70,140],[110,136],[150,142],[45,140],[130,96]];pts.forEach(p=>w+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2f7be0" opacity=".7"/>`);
+ let su='';if(!dis){for(let r=0;r<3;r++)for(let c=0;c<4;c++)su+=`<rect x="${82+c*10}" y="${128+r*10}" width="9" height="9" fill="#f2a33a"/>`}else{[[64,92],[96,88],[132,124],[58,126],[118,70],[148,96],[88,148],[150,130],[76,70],[108,118],[136,150],[48,100]].forEach(p=>su+=`<rect x="${p[0]}" y="${p[1]}" width="9" height="9" fill="#f2a33a"/>`)}
+ return s+w+su}
+$('d1').innerHTML=beaker(0);$('d2').innerHTML=beaker(1);
+
+/* kontrolli ennast (vastused õpetaja materjalist) */
+const Q={
+t1:[['Too näide kehast ja selle materjalist.','Näiteks tool ja puit (või lusikas ja teras).'],['Miks kasutatakse aatomite kirjeldamiseks mudeleid?','Aatomid on silmale nähtamatud; mudel aitab nende ehitust mõista.']],
+t2:[['Aatomis on 8 prootonit. Mitu elektroni on neutraalses aatomis?','8 – neutraalses aatomis on prootoneid ja elektrone võrdselt.'],['Kus paikneb suurem osa aatomi massist?','Tuumas.']],
+t3:[['Mitu aatomit on kokku molekulis CH₄?','5 (1 süsinik + 4 vesinikku).'],['Kirjuta valem: kaks lämmastikuaatomit.','N₂']],
+t4:[['Miks on destilleeritud vesi korraga puhas aine ja liitaine?','See on ainult üks aine, kuid koosneb kahest elemendist (H ja O).'],['Miks on õhk segu?','Sisaldab mitut erinevat gaasi (nt lämmastik, hapnik, süsihappegaas).']],
+t5:[['Miks on poti käepide sageli plastist?','Plast juhib soojust halvasti – käsi ei põle.'],['Kumb on sama ruumala korral suurema massiga: raud või puit? Miks?','Raud, sest selle tihedus on suurem.']],
+t6:[['Miks ei ole kraanivesi keemiliselt puhas aine?','See sisaldab lahustunud aineid – on segu.'],['Nimeta lahusti ja lahustunud aine suhkruvees.','Lahusti on vesi, lahustunud aine suhkur.']],
+t7:[['Arvuta O₂ molekulmass.','2 × 16 = 32'],['Arvuta CH₄ molekulmass.','12 + 4 × 1 = 16'],['30 g suhkrut lahustatakse 120 g vees. Leia massiprotsent.','Lahuse mass 30 + 120 = 150 g. 30 : 150 × 100% = 20%']]};
+document.querySelectorAll('.quiz').forEach(el=>{el.insertAdjacentHTML('beforeend',Q[el.dataset.q].map((x,i)=>`<details><summary>${i+1}. ${x[0]}</summary><p>${x[1]}</p></details>`).join(''))});
+
+/* elemendid */
+const EL=[['H','Vesinik',1,1],['C','Süsinik',6,12],['N','Lämmastik',7,14],['O','Hapnik',8,16],['Na','Naatrium',11,23],['Al','Alumiinium',13,27],['S','Väävel',16,32],['Cl','Kloor',17,35.5],['Fe','Raud',26,56],['Cu','Vask',29,64],['Ag','Hõbe',47,108],['Au','Kuld',79,197]];
+const fmtN=v=>String(v).replace('.',',');
+$('ptab').innerHTML=EL.map(e=>`<div class="el"><span class="z">${e[2]}</span><span class="m">${fmtN(e[3])}</span><span class="s">${e[0]}</span><span class="nm">${e[1]}</span></div>`).join('');
+const M={};EL.forEach(e=>M[e[0]]=e[3]);Object.assign(M,{He:4,Mg:24,K:39,Ca:40,Si:28,P:31});
+const NM={};EL.forEach(e=>NM[e[0]]=e[1]);Object.assign(NM,{He:'Heelium',Mg:'Magneesium',K:'Kaalium',Ca:'Kaltsium',Si:'Räni',P:'Fosfor'});
+
+/* valemi kalkulaator */
+function parse(f){f=f.replace(/\s/g,'');if(!f)return null;const re=/([A-Z][a-z]?)(\d*)/g;let m,used='',parts=[];while(m=re.exec(f)){used+=m[0];parts.push([m[1],m[2]?+m[2]:1])}if(used!==f)return {err:'Kontrolli valemit: tähise esimene täht suur, teine väike (nt Cl), arv tähise järel.'};
+ const agg=[];for(const [s,n] of parts){if(!(s in M))return {err:`Tundmatu tähis "${s}" – kalkulaatoris on H, He, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Fe, Cu, Ag, Au.`};const a=agg.find(x=>x[0]===s);a?a[1]+=n:agg.push([s,n])}return {agg}}
+function fcalc(){const r=parse($('fIn').value);const o=$('fOut');if(!r){o.innerHTML='';return}if(r.err){o.innerHTML=`<span style="color:var(--bad)">${r.err}</span>`;return}
+ const tot=r.agg.reduce((a,x)=>a+x[1],0),mm=r.agg.reduce((a,x)=>a+x[1]*M[x[0]],0);
+ o.innerHTML=`<div><b>Koostis:</b> ${r.agg.map(x=>`${x[1]} × ${NM[x[0]].toLowerCase()} (${x[0]})`).join(' + ')}</div><div><b>Aatomeid kokku:</b> ${tot}</div><div><b>Liik:</b> ${r.agg.length===1?'lihtaine (üks element)':'liitaine (mitu elementi)'}</div><div class="res" style="margin-top:6px">${fm($('fIn').value.replace(/\s/g,''))}: ${r.agg.map(x=>x[1]>1?`${x[1]} × ${fmtN(M[x[0]])}`:fmtN(M[x[0]])).join(' + ')} = ${fmtN(Math.round(mm*10)/10)}</div>`}
+$('fChips').innerHTML=['H2O','CO2','O2','CH4','N2','NH3','NaCl','C6H12O6'].map(f=>`<button data-f="${f}">${fm(f)}</button>`).join('');
+$('fChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fIn').value=b.dataset.f;fcalc()});
+$('fIn').addEventListener('input',fcalc);fcalc();
+
+/* aatomiehitaja */
+const Z=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca'];
+const ZN=['','Vesinik','Heelium','Liitium','Berüllium','Boor','Süsinik','Lämmastik','Hapnik','Fluor','Neoon','Naatrium','Magneesium','Alumiinium','Räni','Fosfor','Väävel','Kloor','Argoon','Kaalium','Kaltsium'];
+let A={p:6,n:6,e:6};
+function draw(){const s=$('abSvg');let h='';const shells=[];let e=A.e;[2,8,8,2].forEach(c=>{if(e>0){shells.push(Math.min(c,e));e-=c}});
+ const R=[78,124,166,192];shells.forEach((c,i)=>{h+=`<circle cx="200" cy="200" r="${R[i]}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`});
+ const nuc=[];for(let i=0;i<A.p;i++)nuc.push('p');for(let i=0;i<A.n;i++)nuc.push('n');
+ for(let i=nuc.length-1;i>0;i--){const j=(i*7+3)%(i+1);[nuc[i],nuc[j]]=[nuc[j],nuc[i]]}
+ const nr=nuc.length>24?7:9;nuc.forEach((t,i)=>{const a=i*2.39996,r=nr*1.15*Math.sqrt(i);h+=`<circle cx="${200+r*Math.cos(a)}" cy="${200+r*Math.sin(a)}" r="${nr}" fill="var(--${t})" stroke="#0004"/>`});
+ if(!nuc.length)h+=`<text x="200" y="206" text-anchor="middle" fill="var(--mut)" font-size="16">tühi tuum</text>`;
+ shells.forEach((c,i)=>{for(let k=0;k<c;k++){const a=k/c*Math.PI*2-Math.PI/2+i*.4;h+=`<circle cx="${200+R[i]*Math.cos(a)}" cy="${200+R[i]*Math.sin(a)}" r="8" fill="var(--e)" stroke="#0004"/>`}});
+ s.innerHTML=h;
+ $('vp').textContent=A.p;$('vn').textContent=A.n;$('ve').textContent=A.e;
+ $('tz').textContent=A.p||'–';$('ts').textContent=Z[A.p]||'?';$('tn').textContent=ZN[A.p]||'pole elementi';
+ const ch=A.p-A.e;
+ $('abMsg').innerHTML=!A.p?'Lisa vähemalt üks prooton – prootonite arv määrab elemendi.':ch===0?'<b style="color:var(--ok)">Neutraalne aatom</b> – prootoneid ja elektrone on võrdselt.':`<b style="color:var(--bad)">Pole neutraalne</b> – laeng ${ch>0?'+':'−'}${Math.abs(ch)}. Selline osake on ioon. Neutraalses aatomis peaks elektrone olema ${A.p}.`;
+ $('abF').innerHTML=`<div><span>Aatomnumber (= prootonite arv)</span><span>${A.p}</span></div><div><span>Mass ≈ prootonid + neutronid</span><span>${A.p+A.n} amü</span></div><div><span>Laeng kokku</span><span>${ch>0?'+':ch<0?'−':''}${Math.abs(ch)}</span></div>`}
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;A[k]=Math.max(0,Math.min(20,A[k]+ +b.dataset.d));draw()});
+document.querySelector('.ab').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const v=b.dataset.pre.split(',').map(Number);A={p:v[0],n:v[1],e:v[2]};draw()});
+draw();
+
+/* massiprotsendi kalkulaator */
+function pc(){const a=+$('pa').value,w=+$('pw').value,t=a+w,p=a/t*100;$('paV').textContent=a;$('pwV').textContent=w;
+ const hgt=Math.min(170,40+t*.4);$('liq').setAttribute('y',200-hgt);$('liq').setAttribute('height',hgt);
+ let g='';const n=Math.round(p/3);for(let i=0;i<n;i++){const x=50+((i*37)%100),y=200-6-((i*53)%Math.max(10,hgt-14));g+=`<rect x="${x}" y="${y}" width="6" height="6" fill="#f2a33a"/>`}$('sug').innerHTML=g;
+ $('pOut').innerHTML=`Lahuse mass: ${a} + ${w} = <b>${t} g</b><br>${a} : ${t} × 100% = <span class="res">${fmtN(Math.round(p*10)/10)}%</span>`}
+$('pa').addEventListener('input',pc);$('pw').addEventListener('input',pc);pc();
+const PR=[[30,120,20],[10,90,10],[5,45,10],[25,75,25],[12,188,6],[40,160,20]];
+$('probs').innerHTML=PR.map((p,i)=>`<div class="prob"><span class="q">${p[0]} g suhkrut lahustatakse ${p[1]} g vees. Massiprotsent?</span><input type="number" inputmode="decimal" data-i="${i}" aria-label="Vastus protsentides"> %<button data-c="${i}">Kontrolli</button><span id="pf${i}" class="fb"></span></div>`).join('');
+$('probs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c,p=PR[i],inp=document.querySelector(`#probs input[data-i="${i}"]`),v=parseFloat(String(inp.value).replace(',','.')),ok=Math.abs(v-p[2])<0.06,f=$('pf'+i);
+ inp.className=ok?'right':'wrong';f.className='fb '+(ok?'g':'b');f.textContent=ok?'Õige!':`Õige: ${p[0]} : (${p[0]} + ${p[1]}) × 100% = ${p[2]}%`});
+
+/* harjutus 1 */
+const TF=[['Molekul koosneb kahest või enamast omavahel seotud aatomist.',1],['Elektron on positiivse laenguga.',0,'Vale: elektron on negatiivse laenguga (−1). Positiivne on prooton.'],['Neutraalses aatomis on prootoneid ja elektrone võrdselt.',1],['Perioodilisustabelis on 18 perioodi.',0,'Vale: perioode (ridu) on 7, rühmi (veerge) 18.'],['Hapnik O₂ on liitaine.',0,'Vale: O₂ on lihtaine – ainult ühe elemendi aatomid.'],['Destilleeritud vesi on puhas aine.',1],['Kivim koosneb enamasti mitmest mineraalist.',1],['Suhkur kaob vees lahustumisel ära.',0,'Vale: suhkru molekulid jaotuvad vee molekulide vahele, suhkur ei kao.'],['Massiprotsendi arvutamisel jagatakse vee massiga.',0,'Vale: jagatakse lahuse kogumassiga (aine + vesi).'],['Kuul on keha mass väiksem kui Maal.',0,'Vale: mass jääb samaks, kaal on umbes 6 korda väiksem.'],['Lahustunud aine võib olla ka gaas.',1],['Metall juhib soojust hästi.',1],['Aatomnumber näitab neutronite arvu.',0,'Vale: aatomnumber näitab prootonite arvu.'],['Elektroni mass on palju väiksem kui prootoni mass.',1]];
+let tfA={};
+function tf(){$('tf').innerHTML=TF.map((t,i)=>{const a=tfA[i],done=a!==undefined,ok=done&&a===t[1];const cls=v=>!done?'':(v===t[1]?'right':(v===a?'wrong':''));
+ return `<div class="item"><div class="q">${i+1}. ${t[0]}</div><div class="opts"><button data-i="${i}" data-v="1" class="${cls(1)}" ${done?'disabled':''}>Õige</button><button data-i="${i}" data-v="0" class="${cls(0)}" ${done?'disabled':''}>Vale</button></div>${done?`<div class="fb ${ok?'g':'b'}">${ok?'Tubli! ':'Mitte päris. '}${t[2]||'See väide on õige.'}</div>`:''}</div>`}).join('');
+ const n=Object.keys(tfA).length,c=Object.entries(tfA).filter(([i,v])=>TF[i][1]===v).length;$('tfS').textContent=`Vastatud ${n}/${TF.length} · ${c} õiget`}
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tfA[b.dataset.i]=+b.dataset.v;tf()});$('tfR').addEventListener('click',()=>{tfA={};tf()});tf();
+
+/* harjutus 2 ja 3 (valikud) */
+function sel(box,score,names,items,label){function build(){$(box).innerHTML=items.map((g,i)=>`<div class="item"><b>${g[0]}</b><select data-i="${i}" aria-label="${g[0].replace(/<[^>]+>/g,'')}: ${label}"><option value="">Vali</option>${names.map((n,j)=>`<option value="${j}">${n}</option>`).join('')}</select></div>`).join('');sc()}
+ function sc(){let c=0;$(box).querySelectorAll('select').forEach(s=>{s.className='';if(s.value!==''){const ok=+s.value===items[s.dataset.i][1];s.className=ok?'right':'wrong';if(ok)c++}});$(score).textContent=`Õigeid: ${c}/${items.length}`}
+ $(box).addEventListener('change',sc);build();return build}
+const r2=sel('gr','grS',['Lihtaine','Liitaine','Segu'],[['Hapnik O<sub>2</sub>',0],['Vesi H<sub>2</sub>O',1],['Õhk',2],['Kuld Au',0],['Keedusool NaCl',1],['Merevesi',2],['Raud Fe',0],['Süsihappegaas CO<sub>2</sub>',1],['Graniit',2],['Lämmastik N<sub>2</sub>',0],['Suhkruvesi',2],['Destilleeritud vesi',1]],'liik');
+$('grR').addEventListener('click',r2);
+const r3=sel('om','omS',['Värvus','Tihedus','Sulamistemperatuur','Keemistemperatuur','Soojusjuhtivus','Kõvadus'],[['Vask on punakas.',0],['Sama suur rauatükk on puutükist raskem.',1],['Jää muutub vedelaks 0 °C juures.',2],['Vesi keeb tavarõhul 100 °C juures.',3],['Poti käepide on puidust.',4],['Graniit sobib treppideks.',5],['Vahtplast sobib maja soojustamiseks.',4]],'omadus');
+$('omR').addEventListener('click',r3);
+
+/* harjutus 4 */
+const MC=[['Mis on keha?',['Uuritav objekt, millel on mõõtmed ja mass','See, millest asi koosneb','Üliväike aineosake'],0],['Milline on neutroni laeng?',['+1','0','−1'],1],['Kus paikneb peaaegu kogu aatomi mass?',['Elektronkattes','Tuumas','Ühtlaselt kogu aatomis'],1],['Mida näitab aatomnumber?',['Neutronite arvu','Aatommassi','Prootonite arvu'],2],['Mitu hapnikuaatomit on molekulis CO₂?',['1','2','3'],1],['Milline aine on liitaine?',['O₂','NaCl','Õhk'],1],['Milline on segu?',['Graniit','Kuld','Destilleeritud vesi'],0],['Milline tähis on õigesti kirjutatud?',['CL','cl','Cl'],2],['Mis on gaseeritud vees lahustunud aine?',['Hapnik','Süsihappegaas','Sool'],1],['1 kg = ?',['100 g','1000 g','1000 mg'],1],['Mis juhtub Kuul?',['Mass väheneb 6 korda','Kaal väheneb umbes 6 korda, mass jääb samaks','Nii mass kui kaal jäävad samaks'],1],['Mis on H₂O molekulmass?',['18','17','3'],0],['20 g soola + 80 g vett. Massiprotsent?',['25%','20%','80%'],1],['Kumb allikas on üldjuhul usaldusväärsem?',['Anonüümne kommentaar','Ülikooli õppematerjal','Mõlemad on võrdsed'],1]];
+let mcA={};
+function mc(){$('mc').innerHTML=MC.map((m,i)=>{const a=mcA[i],done=a!==undefined;return `<div class="item"><div class="q">${i+1}. ${m[0]}</div><div class="opts">${m[1].map((o,j)=>`<button data-i="${i}" data-v="${j}" ${done?'disabled':''} class="${done?(j===m[2]?'right':(j===a?'wrong':'')):''}">${o}</button>`).join('')}</div>${done?`<div class="fb ${a===m[2]?'g':'b'}">${a===m[2]?'Õige!':'Õige vastus: '+m[1][m[2]]}</div>`:''}</div>`}).join('');
+ const c=Object.entries(mcA).filter(([i,v])=>MC[i][2]===v).length;$('mcS').textContent=`Õigeid: ${c}/${MC.length}`}
+$('mc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mcA[b.dataset.i]=+b.dataset.v;mc()});$('mcR').addEventListener('click',()=>{mcA={};mc()});mc();
+
+/* proovitöö */
+const T=[['Selgita aatomi ja molekuli erinevust.','Aatom on üliväike aineosake; molekul koosneb kahest või enamast omavahel seotud aatomist.'],['Joonista aatom ning märgi prooton, neutron, elektron, tuum ja elektronkate.','Tuumas prootonid (+) ja neutronid (0), ümber elektronkattes elektronid (−). Võrdle oma joonist lehe ülaosas oleva aatomiga.',1],['Mida näitab aatomnumber?','Prootonite arvu (neutraalses aatomis ka elektronide arvu).'],['Kirjuta valem: üks süsiniku- ja kaks hapnikuaatomit.','CO₂'],['Liigita O₂, H₂O ja õhk: lihtaine, liitaine või segu.','O₂ – lihtaine, H₂O – liitaine, õhk – segu.'],['Too üks mudeli eelis ja üks piirang.','Eelis: aitab nähtamatu aatomi ehitust mõista. Piirang: värvid või mõõtkava pole tegelikud.'],['Miks sobib metall poti valmistamiseks?','Metallil on hea soojusjuhtivus – soojus jõuab toiduni.'],['Mis on vee sulamis- ja keemistemperatuur tavarõhul?','Sulamistemperatuur 0 °C, keemistemperatuur 100 °C.'],['Nimeta soolavee lahusti ja lahustunud aine.','Lahusti – vesi, lahustunud aine – sool.'],['Miks on lahused taimedele vajalikud?','Taimed omastavad vees lahustunud mineraalaineid.'],['Arvuta 10 g soola ja 90 g vee lahuse massiprotsent.','10 : (10 + 90) × 100% = 10%'],['Kumb on usaldusväärsem: ülikooli õppematerjal või anonüümne kommentaar? Miks?','Ülikooli õppematerjal, sest see tugineb üldjuhul kontrollitud teaduslikule infole (autor on teada, on põhjendused).']];
+$('tq').innerHTML=T.map((t,i)=>`<div class="tq"><div class="h"><label for="ta${i}">${i+1}. ${t[0]}</label><span>2 p</span></div>${t[2]?`<div class="draw"><canvas id="cv" width="840" height="520" aria-label="Joonistusala"></canvas><div class="tools"><button data-col="#e4473c" class="on" aria-label="Punane pliiats">●</button><button data-col="#2f7be0" aria-label="Sinine pliiats" style="color:#2f7be0">●</button><button data-col="#222" aria-label="Must pliiats" style="color:#222">●</button><button id="cvC">Kustuta joonis</button></div></div><textarea id="ta${i}" rows="2" placeholder="Siltide selgitus (valikuline)"></textarea>`:`<textarea id="ta${i}" rows="2"></textarea>`}<div class="ans"><b>Vastus:</b> ${t[1]}<label>Said punkte: <select data-p="${i}"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select> / 2</label></div></div>`).join('');
+$('tq').querySelector('.tools button').style.color='#e4473c';
+/* joonistamine */
+const cv=$('cv'),cx=cv.getContext('2d');let col='#e4473c',dn=false;
+function clr(){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}clr();
+const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.addEventListener('pointerdown',e=>{dn=true;cv.setPointerCapture(e.pointerId);const [x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=col});
+cv.addEventListener('pointermove',e=>{if(!dn)return;const [x,y]=pos(e);cx.lineTo(x,y);cx.stroke()});
+cv.addEventListener('pointerup',()=>dn=false);cv.addEventListener('pointercancel',()=>dn=false);
+document.querySelector('.draw .tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cvC'){clr();return}col=b.dataset.col;document.querySelectorAll('.draw .tools [data-col]').forEach(x=>x.classList.toggle('on',x===b))});
+
+function grade(){let s=0;document.querySelectorAll('[data-p]').forEach(x=>s+=+x.value);const p=s/24*100;const h=p>=90?5:p>=75?4:p>=50?3:p>=20?2:1;$('res').textContent=`Kokku ${s} / 24 punkti (${Math.round(p)}%) → hinne ${h}`}
+let left=1500,iv=null;
+function show(){const m=Math.floor(left/60),s=left%60;$('tm').textContent=`${m}:${String(s).padStart(2,'0')}`;$('tm').style.color=left<=60?'var(--bad)':''}
+function stop(){clearInterval(iv);iv=null}
+$('fin').addEventListener('click',()=>{$('paper').classList.add('done');stop();grade();$('res').scrollIntoView({block:'nearest'})});
+$('tq').addEventListener('change',e=>{if(e.target.dataset.p!==undefined)grade()});
+$('tRes').addEventListener('click',()=>{document.querySelectorAll('#tq textarea').forEach(t=>t.value='');document.querySelectorAll('[data-p]').forEach(x=>x.value='0');clr();$('paper').classList.remove('done');stop();left=1500;show();$('tmB').textContent='Käivita taimer'});
+$('tmB').addEventListener('click',()=>{if(iv){stop();$('tmB').textContent='Jätka'}else{iv=setInterval(()=>{if(left>0){left--;show()}else{stop();$('tm').textContent='Aeg läbi!'}},1000);$('tmB').textContent='Paus'}});
+show();
+
+/* kordamisleht */
+const RV=[['Keha','Uuritav objekt, millel on mõõtmed ja mass'],['Aine','See, millest keha koosneb'],['Materjal','Aine või segu, millest midagi valmistatakse'],['Aatom','Üliväike aineosake'],['Molekul','Kaks või enam omavahel seotud aatomit'],['Kristall','Osakeste korrapärane paigutus'],['Mudel','Tegelikkuse lihtsustatud kujutis'],['Prooton','Tuumas, laeng +1, mass 1'],['Neutron','Tuumas, laeng 0, mass 1'],['Elektron','Elektronkattes, laeng −1, mass ~0'],['Aatomnumber','Prootonite arv'],['Perioodilisustabel','7 perioodi (rida), 18 rühma (veergu)'],['Indeks','Väike number tähise järel; 1 ei kirjutata'],['Lihtaine','Ühe elemendi aatomid (O₂, Au, Fe)'],['Liitaine','Mitme elemendi aatomid (H₂O, NaCl, CO₂)'],['Segu','Vähemalt kaks ainet (õhk, merevesi, graniit)'],['Mineraal / kivim','Kindla koostisega tahke aine / mitme mineraali kogum'],['Tihedus','Mass ruumalaühiku kohta'],['Vesi','Sulab 0 °C, keeb 100 °C'],['Lahus','Ühtlane segu: lahusti + lahustuv aine'],['Mass / kaal','kg, ei muutu / N, Kuul ~6× väiksem'],['Molekulmass','Aatommasside summa (H₂O = 18)'],['Massiprotsent','aine : lahuse mass × 100%']];
+$('rev').innerHTML=RV.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
