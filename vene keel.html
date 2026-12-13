@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портрет человека</title>
+<meta name="claude:search" content="Interaktiivne vene keele õppeleht teemal 'Портрет человека' ja arvsõnad: välimuse, kasvu, juuste ja näo kirjeldamine. Portreeehitaja, mis kirjutab venekeelse kirjelduse, sõnavara häälduse kuulamisega, grammatika (какой/какая, роста, ему/ей лет), kaardid, lauseehitus, lõpuharjutused, vanuse harjutus ja hinnatav proovikontrolltöö ekraanil oleva vene klaviatuuriga. Näeb välja nagu ruuduline koolivihik sinise tindi ja õpetaja punase pliiatsiga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: julgustav ja mänguline, 7. klassi õpilasele, kes eelmise töö läbi kukkus
+   IDEA: vene koolivihik (тетрадь) – ruuduline paber, sinine tint, õpetaja punane pliiats
+   PICTURE: portreeehitaja – joonistatud inimene muutub ja kirjeldus vene keeles kirjutab end ise
+   COLOUR: valge ruuduline paber / öine tint, koolitindi sinine, õpetaja punane aktsent; TYPE: Rubik + Nunito (mõlemad kirillitsaga)
+   LAYOUT: tagasihoidlik pealkiri, kohe portreeehitaja; edasi teemad ribadena, harjutused kaartidena, proovitöö "paberil" */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#10131d);--grid:light-dark(#e6ecf6,#1b2030);--ink:light-dark(#18203a,#e6e9f3);--mut:light-dark(#566080,#a2a9c3);--blue:light-dark(#1f45b5,#8fa9ff);--red:light-dark(#d33a2c,#ff7a6b);--card:light-dark(#fff,#171c2a);--soft:light-dark(#eef2fb,#1a2033);--yel:light-dark(#fff6d8,#2a2616);--line:light-dark(#d6dcea,#2c3348);--ok:light-dark(#1d8a4a,#5fd08e);--bad:light-dark(#c8352a,#ff7f73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft);font-family:Rubik;font-weight:600}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{background:var(--blue);color:var(--bg);font-weight:800}
+.ru{font-weight:800;color:var(--blue)}
+.say{min-height:36px;min-width:36px;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px}
+.say svg{width:18px;height:18px}.nosay .say{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:12px}.top h1{font-size:clamp(30px,4.6vw,48px);color:var(--blue)}
+.top h1 small{display:block;font-size:.45em;color:var(--mut);font-family:Nunito;font-weight:700;margin-top:6px}
+.studio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,28px);box-shadow:0 10px 30px #1f45b514}
+.stage{background:var(--soft);border-radius:16px;position:relative}.stage svg{display:block;width:100%;height:auto;max-height:460px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.seg button{min-height:40px;padding:6px 12px;border-color:var(--line);font-weight:700}.seg button.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.lbl{font-size:14px;font-weight:800;color:var(--mut)}
+.desc{margin-top:16px;background:var(--yel);border-radius:14px;padding:12px 16px}
+.desc p{margin:6px 0;font-size:18px}.desc .et{display:block;font-size:15px;line-height:1.3}.desc .say[style]{white-space:nowrap;flex:none}.desc b{color:var(--red)}
+small.et,.et{color:var(--mut);font-weight:600;font-style:italic;font-size:.82em}.seg small.et{display:block;font-size:12px;line-height:1.1;color:inherit;opacity:.8}
+input[type=range]{width:100%;accent-color:var(--red);height:36px}
+@media(max-width:820px){.studio{grid-template-columns:1fr}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:800}.nav a:hover{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Портрет челове́ка <span class="et" style="font-size:.5em">– inimese portree</span><small>Vene keel · välimuse kirjeldamine ja arvsõnad · parandustööks valmistumine</small></h1>
+  <div class="studio" id="studio">
+   <div class="stage"><svg viewBox="0 0 260 340" id="stage" role="img" aria-label="Joonistatud inimene, keda saad muuta"></svg></div>
+   <div>
+    <h3 style="margin-bottom:4px">Pane portree kokku – kirjeldus tekib ise</h3>
+    <p style="margin:0 0 10px;color:var(--mut)">Muuda inimest ja vaata, kuidas vene keeles sõnade lõpud muutuvad. Vajuta kõlarile, et kuulata.</p>
+    <div class="lbl">Кто э́то? – Kes see on?</div><div class="seg" data-k="g"><button data-v="f">она́ (tüdruk)</button><button data-v="m">он (poiss)</button></div>
+    <div class="lbl">Рост – kasv</div><div class="seg" data-k="h"><button data-v="tall">высо́кого<small class="et">pikka kasvu</small></button><button data-v="mid">сре́днего<small class="et">keskmist kasvu</small></button><button data-v="small">ма́ленького<small class="et">väikest kasvu</small></button></div>
+    <div class="lbl">Фигу́ра – kehaehitus</div><div class="seg" data-k="b"><button data-v="thin">худо́й</button><button data-v="slim">стро́йный</button><button data-v="full">по́лный</button></div>
+    <div class="lbl">Во́лосы – juuksed</div><div class="seg" data-k="hl"><button data-v="long">дли́нные<small class="et">pikad</small></button><button data-v="short">коро́ткие<small class="et">lühikesed</small></button></div><div class="seg" data-k="hc"><button data-v="dark">тёмные<small class="et">tumedad</small></button><button data-v="light">све́тлые<small class="et">heledad</small></button><button data-v="red">ры́жие<small class="et">punased</small></button></div>
+    <div class="lbl">Глаза́ – silmad</div><div class="seg" data-k="ec"><button data-v="blue">голубы́е<small class="et">sinised</small></button><button data-v="brown">ка́рие<small class="et">pruunid</small></button><button data-v="green">зелёные<small class="et">rohelised</small></button></div>
+    <label class="lbl" for="age">Во́зраст – vanus: <span id="ageV"></span></label><input type="range" id="age" min="5" max="90" value="22">
+   </div>
+   <div class="desc" style="grid-column:1/-1" id="desc" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+<nav class="nav scroll" aria-label="Peatükid"><a href="#vead">Mis läks valesti</a><a href="#sonad">Sõnavara</a><a href="#gramm">Grammatika</a><a href="#arvud">Arvsõnad</a><a href="#harj">Harjutused</a><a href="#proov">Proovitöö</a><a href="#kordamine">Kordamisleht</a></nav>
+
+<style>
+.err{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.ec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ec .x{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;font-weight:700}.ec .v{color:var(--ok);font-weight:800;font-size:19px}
+.ec p{margin:6px 0 0;color:var(--mut)}
+</style>
+<section class="band" id="vead">
+ <div class="wrap">
+  <h2>Mis eelmises töös valesti läks</h2>
+  <p style="max-width:46em">Töö oli suures osas tühi – see tähendab, et sõnad polnud veel selged. See on täiesti parandatav. Kõigepealt kolm asja, mis tööle juba kirjutatud said, ja kuidas õigesti:</p>
+  <div class="err">
+   <div class="ec"><div class="x">Она маленькая роста</div><div class="v">Она ма́ленького ро́ста <span class="et">– Ta on väikest kasvu.</span> <button class="say" data-say="Она маленького роста" aria-label="Kuula"></button></div><p>Kasvu juures on omadussõna alati lõpuga <b>-ого</b>: высо́кого, сре́днего, ма́ленького ро́ста. Ka tüdruku kohta!</p></div>
+   <div class="ec"><div class="x">реста</div><div class="v">рост <span class="et">– kasv</span> <button class="say" data-say="рост" aria-label="Kuula"></button></div><p>Kasv = <b>рост</b>. „Mis kasvu?“ = Како́го ро́ста?</p></div>
+   <div class="ec"><div class="x">Сколько ей лет? – Она…</div><div class="et">Kui vana ta on?</div><div class="v">Ей два́дцать два го́да. <span class="et">– Ta on 22-aastane.</span> <button class="say" data-say="Ей двадцать два года" aria-label="Kuula"></button></div><p>Vanuse kohta ei öelda „она“, vaid <b>ей</b> (tüdruk) või <b>ему́</b> (poiss) – nagu eesti keeles „temal on 22 aastat“.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.vg .ec h3{color:var(--blue);margin-bottom:6px}
+.vl{list-style:none;padding:0;margin:0}.vl li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:6px 0}
+.vl li span:first-child{color:var(--mut)}.vl .r{text-align:right}
+.tsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+</style>
+<section class="band" id="sonad" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Sõnavara</h2>
+  <p style="max-width:46em">Rõhuline täht on märgitud kriipsuga (á). Kus on kaks vormi, on esimene <b>он</b> (poiss) ja teine <b>она</b> (tüdruk). Esimeses grupis on kõik 14 sõna, mis kontrolltöös olid.</p>
+  <div class="vg" id="voc"></div>
+ </div>
+</section>
+
+<style>
+.gt td:nth-child(2),.gt td:nth-child(3){font-weight:800;color:var(--blue)}
+.rule{background:var(--card);border-left:6px solid var(--red);border-radius:12px;padding:14px 18px;margin:18px 0}
+.rule .big{font-family:Rubik;font-size:clamp(20px,3vw,26px);color:var(--ink)}
+.rule .big b{color:var(--red)}
+</style>
+<section class="band" id="gramm">
+ <div class="wrap">
+  <h2>Grammatika: lõpud peavad sobima</h2>
+  <p style="max-width:46em">Vene keeles muutub omadussõna lõpp vastavalt sellele, mis soost on nimisõna. Küsisõna näitab juba, milline lõpp tuleb – vaata küsimuse lõppu ja korda seda vastuses!</p>
+  <div class="scroll"><table class="stack gt"><thead><tr><th>Sugu</th><th>Küsimus</th><th>Lõpp</th><th>Näide</th></tr></thead><tbody>
+   <tr><td>Mehesugu: он, нос, рот</td><td>Како́й? <span class="et">milline?</span></td><td>-ый / -ой / -ий</td><td>ма́ленький нос, большо́й рот <span class="et">– väike nina, suur suu</span></td></tr>
+   <tr><td>Naissugu: она, улы́бка</td><td>Кака́я? <span class="et">milline?</span></td><td>-ая / -яя</td><td>до́брая улы́бка <span class="et">– lahke naeratus</span></td></tr>
+   <tr><td>Kesksugu: лицо́</td><td>Како́е? <span class="et">milline?</span></td><td>-ое / -ее</td><td>кру́глое лицо́ <span class="et">– ümar nägu</span></td></tr>
+   <tr><td>Mitmus: глаза́, во́лосы</td><td>Каки́е? <span class="et">millised?</span></td><td>-ые / -ие</td><td>голубы́е глаза́, дли́нные во́лосы <span class="et">– sinised silmad, pikad juuksed</span></td></tr></tbody></table></div>
+  <div class="rule"><div class="big">Како́го ро́ста? → <b>-ого</b> ро́ста</div><div class="et">Mis kasvu? → … kasvu</div>высо́кого / сре́днего / ма́ленького ро́ста – <b>sama lõpp</b> nii он kui она puhul.</div>
+  <div class="rule"><div class="big">У него́ / у неё + mis tal on</div><div class="et">Tal (poisil) on / tal (tüdrukul) on</div>У неё голубы́е глаза́. = Tal on sinised silmad. &nbsp;У него́ коро́ткие во́лосы. = Tal on lühikesed juuksed.</div>
+  <div class="rule"><div class="big">Как его́ / её зову́т? → <b>Её</b> зову́т Ни́на.</div><div class="et">Mis ta nimi on? → Tema nimi on Nina.</div>Nime küsimisel ja vastamisel: его́ (poiss), её (tüdruk).</div>
+  <div class="rule"><div class="big">Ско́лько ему́ / ей лет? → <b>Ей</b> 22 го́да.</div><div class="et">Kui vana ta on? → Ta on 22-aastane.</div>Vanus: ему́ (poiss), ей (tüdruk) + arv + год / го́да / лет (vaata järgmist osa).</div>
+ </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:14px 0}
+.nb{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.nb b{font-family:Rubik;font-size:22px;color:var(--red);min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}.nb span{flex:1}
+.yr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:640px){.yr{grid-template-columns:1fr}}
+.yr div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px}.yr h3{color:var(--red);font-size:26px;margin:0}
+.trainer{background:var(--card);border:2px solid var(--blue);border-radius:18px;padding:18px;margin-top:20px;text-align:center}
+.trainer .q{font-family:Rubik;font-size:clamp(26px,5vw,40px);margin:8px 0}
+.trainer .q i{font-style:normal;color:var(--red)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.opts button{border-color:var(--line);font-weight:800}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:8px;font-weight:700;min-height:1.6em}.fb.g{color:var(--ok)}.fb.b{color:var(--bad)}
+</style>
+<section class="band" id="arvud" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Arvsõnad – числи́тельные</h2><p>год / го́да / лет = aasta(t). „Ей 22 го́да“ = ta on 22 aastat vana.</p>
+  <h3>1–20</h3><div class="nums" id="n1"></div>
+  <h3>Kümned ja sada</h3><div class="nums" id="n2"></div>
+  <p>Liitarvud lihtsalt pannakse kokku: 22 = <span class="ru">два́дцать два</span>, 47 = <span class="ru">со́рок семь</span>.</p>
+  <h3 style="margin-top:20px">Год, го́да või лет?</h3>
+  <div class="yr">
+   <div><h3>год</h3>kui arv lõpeb <b>1</b>-ga<br>1, 21, 31, 41… <span class="ru">(aga 11 → лет)</span></div>
+   <div><h3>го́да</h3>kui arv lõpeb <b>2, 3, 4</b>-ga<br>2, 3, 4, 22, 23, 34… <span class="ru">(aga 12–14 → лет)</span></div>
+   <div><h3>лет</h3>kõik ülejäänud<br>5–20, 25, 30, 40, 11, 12, 13, 14…</div>
+  </div>
+  <div class="trainer">
+   <div class="lbl">Vanuse treener – vali õige sõna</div>
+   <div class="q" id="trQ"></div>
+   <div class="opts" id="trO"></div>
+   <div class="fb" id="trF"></div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"><button id="trN" class="btn">Järgmine</button><span class="lbl" id="trS" style="align-self:center"></span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);margin:22px 0}
+.exh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.score{font-family:Rubik;font-weight:600;color:var(--blue);font-size:18px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item .q{font-weight:800;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.fc{min-height:96px;border:2px solid var(--line);border-radius:14px;background:var(--soft);font-weight:800;font-size:17px;display:grid;place-items:center;text-align:center;padding:10px}
+.fc.open{background:var(--yel);border-color:var(--red);color:var(--blue);font-size:19px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.tiles button{border-color:var(--line);font-weight:800;min-height:42px;padding:6px 12px}
+.ansz{border:2px dashed var(--blue);border-radius:12px;padding:6px;margin:8px 0;background:var(--soft)}
+.ansz.right{border-color:var(--ok);border-style:solid}.ansz.wrong{border-color:var(--bad);border-style:solid}
+.sb .q{font-size:19px}
+</style>
+<section class="band" id="harj">
+ <div class="wrap">
+  <h2>Harjutused</h2>
+  <p style="max-width:46em">Soovitus: tee need järjest. Kaardid → lõpud → lauseehitus. Kõik kontrollitakse kohe.</p>
+  <div class="ex"><div class="exh"><h3>1. Kaardid: eesti → vene</h3><span class="score">Puuduta kaarti, et pöörata</span></div><p style="margin-top:0;color:var(--mut)">Ütle vastus enne pööramist valjult välja!</p><div class="cards" id="fc"></div></div>
+  <div class="ex"><div class="exh"><h3>2. Vali õige vorm</h3><span class="score" id="enS"></span></div><div id="en"></div><button id="enR" style="margin-top:12px">Alusta uuesti</button></div>
+  <div class="ex sb"><div class="exh"><h3>3. Pane vastus kokku – Нина, 22</h3><span class="score" id="sbS"></span></div>
+   <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="40 20 140 140" id="ninaS" style="width:120px;height:120px;background:var(--soft);border-radius:50%" role="img" aria-label="Nina portree"></svg><p style="flex:1 1 240px;margin:0">See on Нина. Vasta küsimustele, puudutades sõnu õiges järjekorras. Ettevaatust – mõned sõnad on lõksud!</p></div>
+   <div id="sb"></div><button id="sbR" style="margin-top:12px">Alusta uuesti</button></div>
+ </div>
+</section>
+
+<style>
+#proov{background:var(--blue);color:#fff}#proov .intro{color:#e3e9ff;max-width:46em}
+.paper{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 10px 30px #0004;background-image:linear-gradient(90deg,transparent 46px,#d33a2c55 46px,#d33a2c55 48px,transparent 48px)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.timer{font-family:Rubik;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:22px}.pt h3{margin:0}.pt>span{color:var(--red);font-family:Rubik;font-weight:600;white-space:nowrap}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.tr label{font-weight:700}
+.rin{width:100%;font:inherit;font-size:17px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.rin.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.rin.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.fix{grid-column:1/-1;font-size:15px;color:var(--ok);font-weight:800;display:none}.done .fix{display:block}
+.qa{border-bottom:1px solid var(--line);padding:8px 0}.qa label{font-weight:800;display:block}
+.model{display:none;font-size:15px;margin-top:4px}.done .model{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.model b{color:var(--ok)}
+.model select{font:inherit;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.result{display:none;font-family:Rubik;font-size:24px;margin-top:18px;padding:16px;border-radius:14px;background:var(--yel)}.done .result{display:block}
+.p2{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}@media(max-width:640px){.p2{grid-template-columns:1fr}.tr{grid-template-columns:1fr}}
+.p2 svg{width:100%;max-width:200px;background:var(--soft);border-radius:14px}
+@media(max-width:600px){.paper{background-image:none}}
+</style>
+<section class="band" id="proov">
+ <div class="wrap">
+  <h2>Proovikontrolltöö</h2>
+  <p class="intro">Sama ülesehitus nagu päris töös. Tee ilma vaatamata! 1. ja 3. osa kontrollib leht ise, 2. osa vastused hinda ise näidisvastuste järgi. Vene tähtede jaoks avaneb ekraani all klaviatuur.</p>
+  <div class="paper" id="paper">
+   <div class="ph"><div><h3 style="margin:0">Контроль урока «Портрет человека» + числительные</h3><span class="et">Tunni kontroll „Inimese portree“ + arvsõnad</span><br><span style="color:var(--mut)">29 punkti · soovituslik aeg 25 min</span></div><div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm">25:00</span><button id="tmB">Käivita taimer</button></div></div>
+   <div class="pt"><h3>1. Переведи́ – tõlgi</h3><span>14 p</span></div>
+   <div id="p1"></div>
+   <div class="pt"><h3>2. Отве́ть на вопро́сы по карти́нке (Ни́на Петры́кина, 22 го́да)<br><span class="et" style="font-size:15px">Vasta küsimustele pildi järgi (Nina Petrõkina, 22 aastat vana)</span></h3><span>10 p</span></div>
+   <div class="p2"><svg viewBox="30 10 160 160" id="ninaP" role="img" aria-label="Nina portree"></svg><div id="p2"></div></div>
+   <div class="pt"><h3>3. Напиши́ слова́ми – kirjuta sõnadega</h3><span>5 p</span></div>
+   <div id="p3"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="fin">Lõpeta töö ja kontrolli</button><button id="tRes">Tühjenda</button></div>
+   <div class="result" id="res"></div>
+  </div>
+  <p style="color:#d6defc;font-size:15px;margin-top:12px">3. osa (arvsõnad) lisasin mina, sest töö pealkirjas on „числительные“, aga pildil seda osa polnud näha. Hinne: 90 / 75 / 50 / 20 % piirid – näidis.</p>
+ </div>
+</section>
+
+<section class="band" id="kordamine">
+ <div class="wrap">
+  <h2>Kordamisleht – 7 reeglit</h2>
+  <div class="scroll"><table class="stack" style="max-width:880px"><thead><tr><th>Küsimus</th><th>Vastuse muster</th><th>Eesti keeles</th></tr></thead><tbody>
+   <tr><td>Как её / его́ зову́т?</td><td><span class="ru">Её / Его́ зову́т</span> Ни́на.</td><td class="et">Mis ta nimi on? – Tema nimi on Nina.</td></tr>
+   <tr><td>Ско́лько ей / ему́ лет?</td><td><span class="ru">Ей / Ему́</span> два́дцать два го́да.</td><td class="et">Kui vana ta on? – Ta on 22-aastane.</td></tr>
+   <tr><td>Кака́я она́? / Како́й он?</td><td>Она́ <span class="ru">молода́я, стро́йная</span>. Он <span class="ru">молодо́й, стро́йный</span>.</td><td class="et">Milline ta on? – Ta on noor ja sale.</td></tr>
+   <tr><td>Како́го она́ ро́ста?</td><td>Она́ <span class="ru">сре́днего ро́ста</span> (alati -ого).</td><td class="et">Mis kasvu ta on? – Ta on keskmist kasvu.</td></tr>
+   <tr><td>Како́е у неё лицо́?</td><td>У неё <span class="ru">кру́глое</span> лицо́ (-ое).</td><td class="et">Milline nägu tal on? – Tal on ümar nägu.</td></tr>
+   <tr><td>Каки́е у неё глаза́ / во́лосы?</td><td>У неё <span class="ru">голубы́е</span> глаза́, <span class="ru">дли́нные све́тлые</span> во́лосы (-ые).</td><td class="et">Millised silmad / juuksed? – Sinised silmad, pikad heledad juuksed.</td></tr>
+   <tr><td>Како́й у неё нос / рот? Кака́я улы́бка?</td><td>У неё <span class="ru">ма́ленький</span> нос, <span class="ru">ма́ленький</span> рот, <span class="ru">до́брая</span> улы́бка.</td><td class="et">Milline nina / suu / naeratus? – Väike nina, väike suu, lahke naeratus.</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.kb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--blue);padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:none;box-shadow:0 -8px 24px #0003}
+.kb.on{display:block}
+.kr{display:flex;gap:3px;justify-content:center;margin:3px 0}
+.kr button{flex:1 1 0;max-width:52px;min-height:44px;padding:0;font-size:19px;font-weight:700;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.kr button.w{max-width:200px;flex:3 1 0;font-size:15px}
+.kbt{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto 2px;font-size:13px;color:var(--mut);gap:8px}
+.kbt label{display:flex;gap:6px;align-items:center}
+body.kbon{padding-bottom:230px}
+</style>
+<div class="kb" id="kb" aria-label="Vene klaviatuur"><div class="kbt"><label><input type="checkbox" id="ownKb"> Kasutan oma vene klaviatuuri</label><button id="kbX" style="min-height:32px;padding:2px 10px">Peida</button></div><div id="kbK"></div></div>
+
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol></defs></svg>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const strip=s=>s.replace(/́/g,'');
+const norm=s=>strip(String(s)).toLowerCase().replace(/ё/g,'е').replace(/[.,!?;:«»"“”–-]/g,' ').replace(/\s+/g,' ').trim();
+const canSay='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+if(!canSay)document.body.classList.add('nosay');
+function say(t){if(!canSay)return;try{const u=new SpeechSynthesisUtterance(strip(t));u.lang='ru-RU';u.rate=.82;const v=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>`<button class="say" data-say="${strip(t).replace(/"/g,'')}" aria-label="Kuula"></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function fillSay(){document.querySelectorAll('.say:empty').forEach(b=>b.innerHTML='<svg><use href="#spk"/></svg>')}
+
+/* arvsõnad */
+const U=['ноль','оди́н','два','три','четы́ре','пять','шесть','семь','во́семь','де́вять','де́сять','оди́ннадцать','двена́дцать','трина́дцать','четы́рнадцать','пятна́дцать','шестна́дцать','семна́дцать','восемна́дцать','девятна́дцать'];
+const TT=['','','два́дцать','три́дцать','со́рок','пятьдеся́т','шестьдеся́т','се́мьдесят','во́семьдесят','девяно́сто'];
+const nw=n=>n<20?U[n]:n===100?'сто':TT[Math.floor(n/10)]+(n%10?' '+U[n%10]:'');
+const yr=n=>{const a=n%10,b=n%100;return b>=11&&b<=14?'лет':a===1?'год':a>=2&&a<=4?'го́да':'лет'};
+$('n1').innerHTML=Array.from({length:20},(_,i)=>`<div class="nb"><b>${i+1}</b><span class="ru">${nw(i+1)}</span>${spk(nw(i+1))}</div>`).join('');
+$('n2').innerHTML=[20,30,40,50,60,70,80,90,100].map(n=>`<div class="nb"><b>${n}</b><span class="ru">${nw(n)}</span>${spk(nw(n))}</div>`).join('');
+
+/* portree */
+const S={g:'f',h:'mid',b:'slim',hl:'long',hc:'light',ec:'blue',age:22};
+const HC={dark:'#3b2a20',light:'#e6c36a',red:'#c8562a',gray:'#c2c2c2'},EC={blue:'#3f8ee0',brown:'#7a4a24',green:'#3f9a4f'};
+function person(s,X=130){const H={tall:1,mid:.86,small:.72}[s.h],w={thin:.7,slim:1,full:1.5}[s.b],old=s.age>=60,hair=old?HC.gray:HC[s.hc],skin='#f1c6a2',f=s.g==='f';
+ const top=f?'#e0614f':'#3d63c9',leg=f?skin:'#2d3550';
+ let g=`<ellipse cx="${X}" cy="322" rx="${46*w+10}" ry="7" fill="#0002"/><g transform="translate(${X} 320) scale(${H})">`;
+ g+=`<rect x="${-14*w-7}" y="-122" width="14" height="118" rx="7" fill="${leg}"/><rect x="${14*w-7}" y="-122" width="14" height="118" rx="7" fill="${leg}"/><ellipse cx="${-14*w-2}" cy="-3" rx="13" ry="6" fill="#333"/><ellipse cx="${14*w+2}" cy="-3" rx="13" ry="6" fill="#333"/>`;
+ if(s.hl==='long'&&!old)g+=`<rect x="-34" y="-288" width="68" height="${f?100:70}" rx="24" fill="${hair}"/>`;
+ g+=`<path d="M${-30*w-6} -150 L${-34*w-14} -136" stroke="${skin}" stroke-width="11" stroke-linecap="round"/><path d="M${30*w+6} -150 L${34*w+14} -136" stroke="${skin}" stroke-width="11" stroke-linecap="round"/>`;
+ g+=`<path d="M${-28*w} -228 L${28*w} -228 L${32*w+6} -150 L${-32*w-6} -150 Z" fill="${top}"/><path d="M${-28*w} -228 L${-34*w-12} -150" stroke="${top}" stroke-width="13" stroke-linecap="round"/><path d="M${28*w} -228 L${34*w+12} -150" stroke="${top}" stroke-width="13" stroke-linecap="round"/>`;
+ g+=f?`<path d="M${-32*w-6} -152 L${32*w+6} -152 L${40*w+10} -100 L${-40*w-10} -100 Z" fill="${top}"/>`:`<rect x="${-28*w-4}" y="-155" width="${56*w+8}" height="36" rx="6" fill="${leg}"/>`;
+ g+=`<rect x="-7" y="-244" width="14" height="20" fill="${skin}"/><circle cx="0" cy="-264" r="28" fill="${skin}"/>`;
+ g+=s.hl==='long'||f?`<path d="M-31 -262 Q-32 -298 0 -298 Q32 -298 31 -262 Q24 -284 0 -282 Q-24 -284 -31 -262Z" fill="${hair}"/>`:`<path d="M-30 -266 Q-30 -296 0 -296 Q30 -296 30 -266 Q20 -280 0 -279 Q-20 -280 -30 -266Z" fill="${hair}"/>`;
+ g+=`<circle cx="-10" cy="-266" r="5" fill="#fff"/><circle cx="10" cy="-266" r="5" fill="#fff"/><circle cx="-10" cy="-266" r="3.6" fill="${EC[s.ec]}"/><circle cx="10" cy="-266" r="3.6" fill="${EC[s.ec]}"/><circle cx="-9" cy="-267" r="1.2" fill="#fff"/><circle cx="11" cy="-267" r="1.2" fill="#fff"/>`;
+ g+=`<path d="M0 -262 q-3 7 1 8" stroke="#b07a5a" stroke-width="2" fill="none"/><path d="M-8 -249 Q0 -242 8 -249" stroke="#b5483c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-17" cy="-254" r="4.5" fill="#f08a80" opacity=".35"/><circle cx="17" cy="-254" r="4.5" fill="#f08a80" opacity=".35"/>`;
+ if(old)g+=`<circle cx="-10" cy="-266" r="8" fill="none" stroke="#444" stroke-width="1.8"/><circle cx="10" cy="-266" r="8" fill="none" stroke="#444" stroke-width="1.8"/><path d="M-2 -266h4M-14 -282q14-4 28 0" stroke="#444" stroke-width="1.5" fill="none"/>`;
+ return g+'</g>'}
+function stage(){const marks=[['tall',1,'высо́кий'],['mid',.86,'сре́дний'],['small',.72,'ма́ленький']];
+ let r=marks.map(m=>{const y=320-300*m[1];return `<line x1="200" x2="256" y1="${y}" y2="${y}" stroke="${m[0]===S.h?'var(--red)':'var(--line)'}" stroke-width="2" stroke-dasharray="4 3"/><text x="256" y="${y-5}" text-anchor="end" font-size="11" font-weight="700" font-family="Nunito" fill="${m[0]===S.h?'var(--red)':'var(--mut)'}">${strip(m[2])}</text>`}).join('');
+ $('stage').innerHTML=r+person(S,110)}
+function desc(){const f=S.g==='f',a=S.age;const P=f?'Она́':'Он',U2=f?'У неё':'У него́',D=f?'Ей':'Ему́',N=f?'Её зову́т Ни́на.':'Его́ зову́т Анто́н.';
+ const ad=(m,ff)=>f?ff:m;
+ const hgt={tall:['высо́кого','pikka'],mid:['сре́днего','keskmist'],small:['ма́ленького','väikest']}[S.h];
+ const bld={thin:[ad('худо́й','худа́я'),'kõhn'],slim:[ad('стро́йный','стро́йная'),'sale'],full:[ad('по́лный','по́лная'),'tüse']}[S.b];
+ const hc=a>=60?['седы́е','hallid']:{dark:['тёмные','tumedad'],light:['све́тлые','heledad'],red:['ры́жие','punased']}[S.hc];
+ const eyes={blue:['голубы́е','sinised'],brown:['ка́рие','pruunid'],green:['зелёные','rohelised']}[S.ec];
+ const L=[[N,f?'Tema nimi on Nina.':'Tema nimi on Anton.'],[`${D} <b>${nw(a)}</b> <b>${yr(a)}</b>.`,`Ta on ${a}-aastane.`],
+  a<=35?[`${P} <b>${ad('молодо́й','молода́я')}</b>.`,'Ta on noor.']:a>=60?[`${P} <b>${ad('ста́рый','ста́рая')}</b>.`,'Ta on vana.']:[`${P} ${ad('не молодо́й и не ста́рый','не молода́я и не ста́рая')}.`,'Ta pole noor ega vana.'],
+  [`${P} <b>${bld[0]}</b>.`,`Ta on ${bld[1]}.`],[`${P} <b>${hgt[0]}</b> ро́ста.`,`Ta on ${hgt[1]} kasvu.`],
+  [`${U2} <b>${S.hl==='long'?'дли́нные':'коро́ткие'}</b> <b>${hc[0]}</b> во́лосы.`,`Tal on ${S.hl==='long'?'pikad':'lühikesed'} ${hc[1]} juuksed.`],
+  [`${U2} <b>${eyes[0]}</b> глаза́.`,`Tal on ${eyes[1]} silmad.`],[`${U2} <b>до́брая</b> улы́бка.`,'Tal on lahke naeratus.']];
+ $('desc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="color:var(--ink)">Описа́ние – kirjeldus</b>${canSay?`<button class="say" data-say="${L.map(x=>strip(x[0].replace(/<[^>]+>/g,''))).join(' ')}" aria-label="Kuula kõik" style="width:auto;padding:0 12px;border-radius:999px">Kuula kõik</button>`:''}</div>`+L.map(x=>`<p>${x[0]}${spk(x[0].replace(/<[^>]+>/g,''))} <span class="et">– ${x[1]}</span></p>`).join('')+(a>=60?'<p style="font-size:15px;color:var(--mut)">седы́е во́лосы = hallid juuksed. Viisakam kui „ста́рый“ on ka „пожило́й / пожила́я“.</p>':'');
+ $('ageV').textContent=`${a} – ${strip(nw(a))} ${strip(yr(a))}`;fillSay()}
+function upd(){document.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[sg.dataset.k]===b.dataset.v)));
+ document.querySelectorAll('.seg[data-k=b] button').forEach((b,i)=>b.innerHTML=(S.g==='f'?['худа́я','стро́йная','по́лная'][i]:['худо́й','стро́йный','по́лный'][i])+`<small class="et">${['kõhn','sale','tüse'][i]}</small>`);stage();desc()}
+$('studio').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;S[b.parentElement.dataset.k]=b.dataset.v;upd()});
+$('age').addEventListener('input',e=>{S.age=+e.target.value;upd()});upd();
+const NINA={g:'f',h:'mid',b:'slim',hl:'long',hc:'light',ec:'blue',age:22};
+$('ninaS').innerHTML=person(NINA,110);$('ninaP').innerHTML=person(NINA,110);
+
+/* sõnavara */
+const VOC=[['Kontrolltöö 14 sõna',[['Ta on kõhn','Он худо́й / Она́ худа́я'],['Ta on tüse','Он по́лный / Она́ по́лная'],['Ta on väikest kasvu','Он (она́) ма́ленького ро́ста'],['Ta on noor','Он молодо́й / Она́ молода́я'],['Tumedad (juuksed)','тёмные (во́лосы)'],['Pikad (juuksed)','дли́нные (во́лосы)'],['välimus','вне́шность'],['Ta on pikka kasvu','Он (она́) высо́кого ро́ста'],['Ta on keskmist kasvu','Он (она́) сре́днего ро́ста'],['Ta on vana','Он ста́рый / Она́ ста́рая'],['Heledad (juuksed)','све́тлые (во́лосы)'],['Lühikesed (juuksed)','коро́ткие (во́лосы)'],['Punased (juuksed)','ры́жие (во́лосы)'],['kasv','рост']]],
+['Nägu – лицо́',[['nägu','лицо́'],['ümar nägu','кру́глое лицо́'],['ovaalne nägu','ова́льное лицо́'],['silmad','глаза́'],['suured silmad','больши́е глаза́'],['sinised silmad','голубы́е глаза́'],['pruunid silmad','ка́рие глаза́'],['rohelised silmad','зелёные глаза́'],['nina','нос'],['väike / sirge nina','ма́ленький / прямо́й нос'],['suu','рот'],['naeratus','улы́бка'],['lahke naeratus','до́брая улы́бка']]],
+['Veel kasulikke sõnu',[['sale','стро́йный / стро́йная'],['ilus','краси́вый / краси́вая'],['rõõmsameelne','весёлый / весёлая'],['juuksed','во́лосы'],['lokkis juuksed','кудря́вые во́лосы'],['sirged juuksed','прямы́е во́лосы'],['hallid juuksed','седы́е во́лосы'],['Mis ta nimi on?','Как его́ / её зову́т?'],['Kui vana ta on?','Ско́лько ему́ / ей лет?'],['Milline ta on?','Како́й он? / Кака́я она́?'],['Mis kasvu ta on?','Како́го он / она́ ро́ста?']]]];
+$('voc').innerHTML=VOC.map(g=>`<div class="ec"><h3>${g[0]}</h3><ul class="vl">${g[1].map(w=>`<li><span>${w[0]}</span><span class="r"><span class="ru">${w[1]}</span>${spk(w[1].replace(/\(.*?\)/g,''))}</span></li>`).join('')}</ul></div>`).join('');
+
+/* vanuse treener */
+let tr={n:0,ok:0,all:0,done:false,he:false};
+function trNew(){tr.n=Math.floor(Math.random()*95)+1;if(Math.random()<.35)tr.n=[1,2,3,4,11,12,13,14,21,22,25][Math.floor(Math.random()*11)];tr.he=Math.random()<.5;tr.done=false;
+ $('trQ').innerHTML=`${tr.he?'Ему́':'Ей'} <i>${tr.n}</i> …?<div class="et" style="font-size:16px">${tr.he?'Tema (poiss)':'Tema (tüdruk)'} on ${tr.n}-aastane.</div>`;$('trF').textContent='';$('trF').className='fb';
+ $('trO').innerHTML=['год','го́да','лет'].map(o=>`<button data-o="${o}">${o}</button>`).join('')}
+$('trO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tr.done)return;tr.done=true;tr.all++;const c=yr(tr.n),ok=b.dataset.o===c;if(ok)tr.ok++;
+ $('trO').querySelectorAll('button').forEach(x=>x.classList.add(x.dataset.o===c?'right':x===b?'wrong':'x'));
+ const full=`${tr.he?'Ему́':'Ей'} ${nw(tr.n)} ${c}.`;$('trF').className='fb '+(ok?'g':'b');$('trF').innerHTML=(ok?'Õige! ':'Õige on: ')+full+spk(full);fillSay();$('trS').textContent=`${tr.ok}/${tr.all} õiget`});
+$('trN').addEventListener('click',trNew);trNew();
+
+/* kaardid */
+const FC=VOC[0][1];
+$('fc').innerHTML=FC.map((w,i)=>`<button class="fc" data-i="${i}">${w[0]}</button>`).join('');
+$('fc').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const w=FC[b.dataset.i];const o=b.classList.toggle('open');b.textContent=o?w[1]:w[0];if(o)say(w[1].replace(/\(.*?\)/g,''))});
+
+/* lõpud */
+const ENE=["Tal on ümar nägu.", "Tal on sinised silmad.", "Tal on väike nina.", "Tal (poisil) on suur suu.", "Tal on pikad juuksed.", "Tal on lahke naeratus.", "Ta on väikest kasvu.", "Ta (poiss) on pikka kasvu.", "Ta on keskmist kasvu.", "Ta on noor.", "Ta (poiss) on kõhn.", "Ta on 22-aastane.", "Tema nimi on Nina.", "Ta (poiss) on 15-aastane.", "Ta on 21-aastane.", "Mis kasvu ta (poiss) on?"];
+const EN=[['У неё ___ лицо́.',['кру́глое','кру́глая','кру́глый'],0,'лицо́ on kesksoost → -ое'],['У неё ___ глаза́.',['голубо́й','голубы́е','голуба́я'],1,'глаза́ on mitmuses → -ые'],['У неё ___ нос.',['ма́ленькая','ма́ленькое','ма́ленький'],2,'нос on mehesoost → -ий'],['У него́ ___ рот.',['большо́й','больша́я','больши́е'],0,'рот on mehesoost → -ой'],['У неё ___ во́лосы.',['дли́нная','дли́нные','дли́нный'],1,'во́лосы on mitmuses → -ые'],['У неё ___ улы́бка.',['до́брый','до́брое','до́брая'],2,'улы́бка on naissoost → -ая'],['Она́ ___ ро́ста.',['ма́ленькая','ма́ленького','ма́ленький'],1,'kasv: alati -ого ро́ста'],['Он ___ ро́ста.',['высо́кий','высо́кого','высо́кая'],1,'kasv: alati -ого ро́ста'],['Она́ ___ ро́ста.',['сре́дняя','сре́днего','сре́дний'],1,'kasv: alati -его/-ого ро́ста'],['Она́ ___.',['молодо́й','молода́я','молодо́е'],1,'она́ → -ая'],['Он ___.',['худа́я','худы́е','худо́й'],2,'он → -ой'],['___ два́дцать два го́да.',['Она́','Ей','Её'],1,'vanus: ей / ему́'],['___ зову́т Ни́на.',['Её','Ей','Она́'],0,'nimi: её / его́ зову́т'],['Ему́ пятна́дцать ___.',['год','го́да','лет'],2,'5–20 → лет'],['Ей два́дцать оди́н ___.',['год','го́да','лет'],0,'lõpeb 1-ga → год'],['Како́го он ___?',['рост','ро́ста','ро́стом'],1,'Како́го ро́ста?']];
+let enA={};
+function en(){$('en').innerHTML=EN.map((m,i)=>{const a=enA[i],done=a!==undefined;return `<div class="item"><div class="q">${i+1}. ${m[0].replace('___',done?`<u style="color:var(--${a===m[2]?'ok':'bad'})">${m[1][a]}</u>`:'___')} <span class="et">– ${ENE[i]}</span></div><div class="opts" style="justify-content:flex-start">${m[1].map((o,j)=>`<button data-i="${i}" data-v="${j}" ${done?'disabled':''} class="${done?(j===m[2]?'right':(j===a?'wrong':'')):''}">${o}</button>`).join('')}</div>${done?`<div class="fb ${a===m[2]?'g':'b'}">${a===m[2]?'Õige! ':'Õige: '+m[1][m[2]]+'. '}${m[3]}</div>`:''}</div>`}).join('');
+ const c=Object.entries(enA).filter(([i,v])=>EN[i][2]===v).length;$('enS').textContent=`${c}/${EN.length} õiget`}
+$('en').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;enA[b.dataset.i]=+b.dataset.v;en()});$('enR').addEventListener('click',()=>{enA={};en()});en();
+
+/* lauseehitus */
+const SBE=[["Mis ta nimi on?", "Tema nimi on Nina Petrõkina."], ["Kui vana ta on?", "Ta on 22-aastane."], ["Milline ta on?", "Ta on noor ja ilus."], ["Mis kasvu ta on?", "Ta on keskmist kasvu."], ["Milline nägu tal on?", "Tal on ümar nägu."], ["Millised silmad tal on?", "Tal on suured sinised silmad."], ["Milline nina tal on?", "Tal on väike nina."], ["Milline suu tal on?", "Tal on väike suu."], ["Millised juuksed tal on?", "Tal on pikad heledad juuksed."], ["Milline naeratus tal on?", "Tal on lahke naeratus."]];
+const SB=[['Как её зову́т?','Её зову́т Ни́на Петры́кина','Она́ Ей'],['Ско́лько ей лет?','Ей два́дцать два го́да','Она́ лет год'],['Кака́я она́?','Она́ молода́я и краси́вая','молодо́й краси́вый'],['Како́го она́ ро́ста?','Она́ сре́днего ро́ста','сре́дняя рост'],['Како́е у неё лицо́?','У неё кру́глое лицо́','кру́глая него́'],['Каки́е у неё глаза́?','У неё больши́е голубы́е глаза́','голубо́й больша́я'],['Како́й у неё нос?','У неё ма́ленький нос','ма́ленькая'],['Како́й у неё рот?','У неё ма́ленький рот','ма́ленькое'],['Каки́е у неё во́лосы?','У неё дли́нные све́тлые во́лосы','дли́нная све́тлый'],['Кака́я у неё улы́бка?','У неё до́брая улы́бка','до́брый']];
+let sb=[];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sbInit(){sb=SB.map(s=>({pool:shuf((s[1]+' '+s[2]).split(' ').map((w,k)=>({w,k}))),pick:[],st:''}));sbDraw()}
+function sbDraw(){$('sb').innerHTML=SB.map((s,i)=>{const r=sb[i];return `<div class="item" data-i="${i}"><div class="q">${i+1}. ${s[0]}${spk(s[0])} <span class="et">– ${SBE[i][0]}</span></div><div class="et" style="margin-bottom:4px">Vastus eesti keeles: ${SBE[i][1]}</div><div class="tiles ansz ${r.st}" data-z="a">${r.pick.map((t,j)=>`<button data-j="${j}">${t.w}</button>`).join('')||'<span style="color:var(--mut);padding:8px">puuduta sõnu allpool…</span>'}</div><div class="tiles" data-z="p">${r.pool.map((t,j)=>`<button data-j="${j}">${t.w}</button>`).join('')}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><button data-ck="1" class="btn">Kontrolli</button><span class="fb ${r.st==='right'?'g':r.st==='wrong'?'b':''}">${r.st==='right'?'Väga hea! '+s[1]+'.'+spk(s[1]):r.st==='wrong'?'Veel mitte. Õige: '+s[1]+'.'+spk(s[1]):''}</span></div></div>`}).join('');
+ const c=sb.filter(r=>r.st==='right').length;$('sbS').textContent=`${c}/10 õiget`;fillSay()}
+$('sb').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it||e.target.closest('[data-say]'))return;const i=+it.dataset.i,r=sb[i];const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ck){r.st=norm(r.pick.map(t=>t.w).join(' '))===norm(SB[i][1])?'right':'wrong';sbDraw();return}
+ const z=b.parentElement.dataset.z,j=+b.dataset.j;if(z==='p'){r.pick.push(r.pool.splice(j,1)[0])}else if(z==='a'){r.pool.push(r.pick.splice(j,1)[0])}r.st='';sbDraw()});
+$('sbR').addEventListener('click',sbInit);sbInit();
+
+/* proovitöö */
+const P1=[['Ta on kõhn',['худой','худая']],['Ta on tüse',['полный','полная','толстый','толстая']],['Ta on väikest kasvu',['маленького роста','невысокого роста','низкого роста']],['Ta on noor',['молодой','молодая']],['Tumedad (juuksed)',['темные']],['Pikad (juuksed)',['длинные']],['välimus',['внешность']],['Ta on pikka kasvu',['высокого роста']],['Ta on keskmist kasvu',['среднего роста']],['Ta on vana',['старый','старая','пожилой','пожилая']],['Heledad (juuksed)',['светлые']],['Lühikesed (juuksed)',['короткие']],['Punased (juuksed)',['рыжие']],['kasv',['рост']]];
+const SHOW1=VOC[0][1].map(x=>x[1]);
+$('p1').innerHTML=P1.map((p,i)=>`<div class="tr"><label for="a${i}">${i+1}. ${p[0]}</label><input class="rin" id="a${i}" autocomplete="off" spellcheck="false" autocapitalize="off"><div class="fix" id="f${i}"></div></div>`).join('');
+const P2=[['Как её зову́т?','Её зову́т Ни́на Петры́кина.'],['Ско́лько ей лет?','Ей два́дцать два го́да.'],['Кака́я она́?','Она́ молода́я, краси́вая и стро́йная.'],['Како́го она́ ро́ста?','Она́ сре́днего ро́ста.'],['Како́е у неё лицо́?','У неё кру́глое лицо́.'],['Каки́е у неё глаза́?','У неё больши́е голубы́е глаза́.'],['Како́й у неё нос?','У неё ма́ленький нос.'],['Како́й у неё рот?','У неё ма́ленький рот.'],['Каки́е у неё во́лосы?','У неё дли́нные све́тлые во́лосы.'],['Кака́я у неё улы́бка?','У неё до́брая улы́бка.']];
+$('p2').innerHTML=P2.map((p,i)=>`<div class="qa"><label for="b${i}">${i+1}. ${p[0]} <span class="et">– ${SBE[i][0]}</span></label><input class="rin" id="b${i}" autocomplete="off" spellcheck="false"><div class="model"><span>Näidis: <b>${p[1]}</b> <span class="et">– ${SBE[i][1]}</span></span><label style="display:flex;gap:6px;align-items:center;font-weight:700">Punktid <select data-p="${i}"><option value="0">0</option><option value="1">1</option></select></label></div></div>`).join('');
+const P3=[22,15,40,12,90];
+$('p3').innerHTML=P3.map((n,i)=>`<div class="tr"><label for="c${i}">${n}</label><input class="rin" id="c${i}" autocomplete="off" spellcheck="false"><div class="fix" id="g${i}"></div></div>`).join('');
+let pts1=0,pts3=0;
+function check(){pts1=0;pts3=0;P1.forEach((p,i)=>{let v=norm($('a'+i).value).replace(/^(он|она) /,'').replace(/ волосы$/,'');const ok=p[1].includes(v);if(ok)pts1++;$('a'+i).className='rin '+(ok?'right':'wrong');$('f'+i).textContent=ok?'':'Õige: '+strip(SHOW1[i])+' ('+P1[i][0]+')'+(norm($('a'+i).value).includes('красн')?' (juuste kohta öeldakse рыжие)':'')});
+ P3.forEach((n,i)=>{const ok=norm($('c'+i).value)===norm(nw(n));if(ok)pts3++;$('c'+i).className='rin '+(ok?'right':'wrong');$('g'+i).textContent=ok?'':'Õige: '+strip(nw(n))})}
+function grade(){let p2=0;document.querySelectorAll('[data-p]').forEach(x=>p2+=+x.value);const s=pts1+p2+pts3,p=s/29*100,h=p>=90?5:p>=75?4:p>=50?3:p>=20?2:1;
+ $('res').innerHTML=`1. osa: ${pts1}/14 · 2. osa: ${p2}/10 · 3. osa: ${pts3}/5<br>Kokku ${s} / 29 punkti (${Math.round(p)}%) → hinne ${h}<div style="font-size:16px;font-family:Nunito;margin-top:6px">2. osa punktid pane ise: 1 punkt, kui vastus on lausena ja lõpud õiged.</div>`}
+let left=1500,iv=null;
+const show=()=>{const m=Math.floor(left/60),s=left%60;$('tm').textContent=`${m}:${String(s).padStart(2,'0')}`;$('tm').style.color=left<=60?'var(--bad)':''};
+const stop=()=>{clearInterval(iv);iv=null};
+$('fin').addEventListener('click',()=>{check();$('paper').classList.add('done');stop();grade();kbHide();$('res').scrollIntoView({block:'nearest'})});
+$('paper').addEventListener('change',e=>{if(e.target.dataset.p!==undefined)grade()});
+$('tRes').addEventListener('click',()=>{document.querySelectorAll('#paper .rin').forEach(t=>{t.value='';t.className='rin'});document.querySelectorAll('[data-p]').forEach(x=>x.value='0');$('paper').classList.remove('done');stop();left=1500;show();$('tmB').textContent='Käivita taimer'});
+$('tmB').addEventListener('click',()=>{if(iv){stop();$('tmB').textContent='Jätka'}else{iv=setInterval(()=>{if(left>0){left--;show()}else{stop();$('tm').textContent='Aeg läbi!'}},1000);$('tmB').textContent='Paus'}});show();
+
+/* ekraaniklaviatuur */
+const ROWS=['йцукенгшщзхъ','фывапролджэ','ячсмитьбюё'];
+$('kbK').innerHTML=ROWS.map(r=>`<div class="kr">${[...r].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`).join('')+`<div class="kr"><button class="w" data-c=" ">tühik</button><button class="w" data-c="BS" aria-label="Kustuta">⌫ kustuta</button></div>`;
+let own=false;try{own=localStorage.getItem('ruOwnKb')==='1'}catch(e){}
+$('ownKb').checked=own;
+const ins=()=>document.querySelectorAll('.rin');
+function mode(){ins().forEach(i=>i.setAttribute('inputmode',own?'text':'none'))}mode();
+let cur=null;
+function kbHide(){$('kb').classList.remove('on');document.body.classList.remove('kbon')}
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('rin')){cur=e.target;if(!own){$('kb').classList.add('on');document.body.classList.add('kbon')}}});
+$('kb').addEventListener('pointerdown',e=>{if(e.target.closest('button[data-c]'))e.preventDefault()});
+$('kb').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||!cur)return;const c=b.dataset.c,s=cur.selectionStart??cur.value.length,t=cur.selectionEnd??s;
+ if(c==='BS'){if(s===t&&s>0){cur.value=cur.value.slice(0,s-1)+cur.value.slice(t);cur.setSelectionRange(s-1,s-1)}else{cur.value=cur.value.slice(0,s)+cur.value.slice(t);cur.setSelectionRange(s,s)}}
+ else{cur.value=cur.value.slice(0,s)+c+cur.value.slice(t);cur.setSelectionRange(s+1,s+1)}cur.focus()});
+$('kbX').addEventListener('click',kbHide);
+$('ownKb').addEventListener('change',e=>{own=e.target.checked;try{localStorage.setItem('ruOwnKb',own?'1':'0')}catch(x){}mode();if(own)kbHide();if(cur){cur.blur();cur.focus()}});
+fillSay();
+if(canSay)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+}
+</script>
+</body>
+</html>
