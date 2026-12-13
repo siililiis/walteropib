@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemaatika KT3</title>
+<meta name="claude:search" content="Interaktiivne matemaatika õppeleht 7. klassile: lineaarvõrrandid, võrdeline jaotamine ja tekstülesanded. Kaalumäng võrrandi tasakaalu mõistmiseks, kontrolltöö ülesannete sammhaaval lahendused, võrrandi treener viie tasemega ja kontrolliga, võrdelise jaotamise ja tekstülesannete treenerid ning hinnatav proovikontrolltöö. Näeb välja nagu ruuduline matemaatikavihik oranži pliiatsiga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rahulik ja julgustav, samm-sammult; 7. klass, parandustöö 17.12
+   IDEA: matemaatikavihik + kaalud – võrrand on tasakaalus kaal, mõlemale poolele tehakse sama
+   PICTURE: töötav kaalumäng: x-kastid ja raskused kaalukaussidel, nupud teevad tehte mõlemale poolele
+   COLOUR: ruuduline valge / öine tint, tumesinine tint, oranž pliiats (x ja rõhutused), punane õpetaja vead; TYPE: Rubik + Nunito
+   LAYOUT: tagasihoidlik pealkiri, kohe kaalumäng; edasi vead, reeglid, lahendused, treenerid, proovitöö, plaan */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#10131c);--grid:light-dark(#e8edf5,#1a1f2c);--ink:light-dark(#1c2647,#e7e9f2);--mut:light-dark(#58617e,#a3a9c2);--blue:light-dark(#23306e,#9fb0ff);--org:#f26b1d;--red:light-dark(#d33a2c,#ff7a6b);--card:light-dark(#fff,#171b27);--soft:light-dark(#eef1f8,#1b2030);--yel:light-dark(#fff4e2,#2a2216);--line:light-dark(#d7dce9,#2c3346);--ok:light-dark(#1d8a4a,#5fd08e);--bad:light-dark(#c8352a,#ff7f73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft);font-family:Rubik;font-weight:600}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--ink);padding:8px 14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.btn{background:var(--blue);color:var(--bg);font-weight:800}
+.m{font-family:Rubik,system-ui,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+input.num{font:inherit;font-size:17px;min-height:44px;width:7.5em;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+input.num.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}input.num.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.fb{font-weight:700}.fb.g{color:var(--ok)}.fb.b{color:var(--bad)}
+.et{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top h1{font-size:clamp(30px,4.6vw,48px);color:var(--blue)}.top h1 small{display:block;font-size:.42em;color:var(--mut);font-family:Nunito;font-weight:700;margin-top:6px}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:0 10px 30px #23306e14}
+.game svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:16px}
+.eqbig{font-family:Rubik;font-size:clamp(26px,4.4vw,40px);text-align:center;margin:10px 0 4px;color:var(--blue)}
+.eqbig b{color:var(--org)}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.ops button{font-weight:800}
+.gmsg{min-height:3.2em;font-weight:700}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:820px){.game{grid-template-columns:1fr}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:800}.nav a:hover{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Lineaarvõrrand, võrdeline jaotamine, tekstülesanne<small>Matemaatika · KT nr 3 parandus · 17.12</small></h1>
+  <div class="game">
+   <div><svg viewBox="0 0 560 330" id="bal" role="img" aria-label="Kaalud: vasakul ja paremal kausil x-kastid ja raskused"></svg></div>
+   <div>
+    <h3 style="margin-bottom:4px">Kaalumäng: võrrand on tasakaalus kaal</h3>
+    <p style="margin:0;color:var(--mut)">Iga oranž kast on <b>x</b>, iga hall kuul kaalub 1. Kaal jääb tasakaalu ainult siis, kui teed <b>mõlemale poolele sama</b>. Eesmärk: jäta ühele poolele üks x.</p>
+    <div class="eqbig m" id="geq" aria-live="polite"></div>
+    <div class="ops">
+     <button data-op="x">− x mõlemalt</button><button data-op="1">− 1 mõlemalt</button>
+     <button data-op="5">− 5 mõlemalt</button><button data-op="d" id="gdiv">: jaga</button>
+    </div>
+    <div class="gmsg" id="gmsg"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="gnew">Uus võrrand</button><span class="et" id="gcnt"></span></div>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="nav scroll" aria-label="Peatükid"><a href="#vead">Mis läks valesti</a><a href="#reeglid">Reeglid</a><a href="#lahendused">Töö lahendused</a><a href="#kiir">Kiirküsimused</a><a href="#treener">Võrrandi treener</a><a href="#jaotus">Võrdeline jaotamine</a><a href="#tekst">Tekstülesanded</a><a href="#proov">Proovitöö</a><a href="#plaan">Plaan</a></nav>
+
+<style>
+.err{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.ec{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:14px 16px}
+.ec h3{font-size:18px;margin-bottom:4px}.ec p{margin:0;color:var(--mut)}.ec .pts{float:right;color:var(--red);font-family:Rubik;font-weight:600}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--yel);border-radius:16px;padding:14px 18px}
+.score .big{font-family:Rubik;font-size:40px;color:var(--red);line-height:1}
+</style>
+<section class="band" id="vead">
+ <div class="wrap">
+  <h2>Mis läks valesti</h2>
+  <div class="score"><div><div class="big">19/54</div><span class="et">eelmine tulemus, 35%</span></div><p style="margin:0;flex:1 1 300px">Hea uudis: <b>võrrandi esimene samm õnnestus peaaegu igal pool</b> ja võrdelise jaotamise osad (6 · üks osa jne) olid õigesti mõeldud. Punktid kadusid kuues korduvas kohas – need on hästi parandatavad.</p></div>
+  <div class="err">
+   <div class="ec"><span class="pts">−9 p</span><h3>1. Kontroll jäi tegemata</h3><p>Täisarvulise vastuse korral tuleb alati teha kontroll. See on lihtsalt teenitud punktid!</p></div>
+   <div class="ec"><span class="pts">−2 p</span><h3>2. Arv ja x liideti kokku</h3><p><span class="m">−4 − 0,2x</span> ei ole <span class="m">−4,2x</span>. Koondada saab ainult <b>sarnaseid</b> liikmeid: x-id x-idega, arvud arvudega.</p></div>
+   <div class="ec"><span class="pts">−18 p</span><h3>3. Ristkorrutis valel ajal</h3><p>Ristkorrutada tohib ainult siis, kui kummalgi pool on <b>üks murd</b>. Avaldis (nt 3x + 3) peab minema sulgudesse.</p></div>
+   <div class="ec"><span class="pts">−4 p</span><h3>4. Lõpp jäi pooleli</h3><p><span class="m">100x = 4050</span> → lihtsalt jaga 100-ga: <span class="m">x = 40,5</span>. Ja kirjuta <b>vastus lausena</b>.</p></div>
+   <div class="ec"><span class="pts">−3 p</span><h3>5. Ühikud ja jagamine</h3><p>0,8 kg = <b>800 g</b>. Üks osa = kogus <b>jagatud</b> osade arvuga: 800 : 16 = 50 g.</p></div>
+   <div class="ec"><span class="pts">−1 p</span><h3>6. Kontroll ei klappinud</h3><p>Kui kontroll ei klapi (187,8 ≠ 800), on kuskil viga – mine tagasi ja otsi see üles.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rc h3{color:var(--blue)}.rc ol,.rc ul{margin:0;padding-left:1.2em}.rc li{margin:4px 0}
+.ex{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-family:Rubik;font-weight:500;line-height:1.9}
+.ex b{color:var(--org)}
+</style>
+<section class="band" id="reeglid" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Reeglid, mis peavad selged olema</h2>
+  <div class="rg">
+   <div class="rc"><h3>Võrrandi lahendamise sammud</h3><ol><li>Kui on murrud – korruta <b>kõik liikmed</b> ühise nimetajaga.</li><li>Ava sulud.</li><li>Vii x-iga liikmed ühele, arvud teisele poole. <b>Teisele poole viies muutub märk.</b></li><li>Koonda (x-id kokku, arvud kokku).</li><li>Jaga x-i kordajaga.</li><li>Tee kontroll.</li></ol></div>
+   <div class="rc"><h3>Sulgude avamine</h3><p>Sulu ees olev arv korrutatakse <b>iga</b> liikmega sulus. Miinus × miinus = pluss.</p><div class="ex">−0,2(x + 20) = <b>−0,2x − 4</b><br>−0,6(−x) = <b>+0,6x</b><br>3(x − 5) = <b>3x − 15</b></div></div>
+   <div class="rc"><h3>Koondamine</h3><p>Liida ainult sarnaseid liikmeid.</p><div class="ex">10x − 3x − x = <b>6x</b> &nbsp;(10 − 3 − 1)<br>−0,2x − 4 − 6,8 = <b>−0,2x − 10,8</b><br><span style="color:var(--red)">−4 − 0,2x ≠ −4,2x ✗</span></div></div>
+   <div class="rc"><h3>Võrde põhiomadus (ristkorrutis)</h3><p>Kasuta ainult, kui kummalgi pool on <b>üks murd</b>.</p><div class="ex"><span class="fr"><span>a</span><span>b</span></span> = <span class="fr"><span>c</span><span>d</span></span> → <b>a · d = b · c</b><br>4 · 3,3 = 2,4 · <b>(</b>3x + 3<b>)</b></div></div>
+   <div class="rc"><h3>Murdudega võrrand</h3><p>Kui lisaks murdudele on veel liikmeid, korruta <b>kõik</b> ühise nimetajaga.</p><div class="ex">2 + <span class="fr"><span>x + 6</span><span>5</span></span> = <span class="fr"><span>x</span><span>3</span></span> &nbsp;| · 15<br>30 + 3(x + 6) = 5x</div></div>
+   <div class="rc"><h3>Kontroll</h3><p>Asenda x algvõrrandisse. Arvuta <b>vasak</b> ja <b>parem</b> pool eraldi. Need peavad olema võrdsed.</p><div class="ex">x = −1:<br>V: 10 · (−1) − 3 + 5 = <b>−8</b><br>P: −4 + 3 · (−1) + (−1) = <b>−8</b> ✓</div></div>
+   <div class="rc"><h3>Võrdeline jaotamine</h3><ol><li>Teisenda ühikud (kg → g, kui küsitakse grammi).</li><li>Liida osad: 6 + 5 + 3 + 2 = 16.</li><li>Üks osa = kogus : osade arv.</li><li>Iga osa = arv · üks osa.</li><li>Kontroll: kõik kokku = algne kogus.</li></ol></div>
+   <div class="rc"><h3>Tekstülesanne võrdega</h3><ol><li>Kirjuta „võre“: mis vastab millele.</li><li>Koosta võrrand.</li><li>Lahenda.</li><li>Võrdle küsimusega ja kirjuta <b>vastus lausena</b>.</li></ol><div class="ex">4,5 l — 100 km<br>x l — 900 km<br><span class="fr"><span>x</span><span>900</span></span> = <span class="fr"><span>4,5</span><span>100</span></span></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ws{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);margin:18px 0}
+.ws .st{font-size:18px;margin-bottom:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 16px;align-items:center;border-top:1px dashed var(--line);padding:8px 0}
+.steps li .m{font-size:20px;white-space:normal}.steps li span.e{color:var(--mut);font-size:15px}
+.steps li.h{display:none}
+.steps li.ans .m{color:var(--ok);font-weight:700}
+@media(max-width:640px){.steps li{grid-template-columns:1fr}}
+.wbox{background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.wbox b{color:var(--red)}
+.ctr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{border-color:var(--line);font-weight:800}.tabs button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+</style>
+<section class="band" id="lahendused">
+ <div class="wrap">
+  <h2>Töö ülesanded – lahendame koos</h2>
+  <p style="max-width:46em">Vali ülesanne. Proovi kõigepealt ise paberil, siis ava samm-sammult. Iga sammu juures on selgitus.</p>
+  <div class="tabs" id="wTabs"></div>
+  <div id="wBox"></div>
+ </div>
+</section>
+
+<style>
+.qz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px)}
+.item{border-top:1px solid var(--line);padding:12px 0}.item .q{font-weight:800;margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{border-color:var(--line);font-family:Rubik;font-weight:500}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.exh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.sc{font-family:Rubik;font-weight:600;color:var(--blue);font-size:18px}
+</style>
+<section class="band" id="kiir" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="qz"><div class="exh"><h2>Kiirküsimused</h2><span class="sc" id="mcS"></span></div><div id="mc"></div><button id="mcR" style="margin-top:12px">Alusta uuesti</button></div>
+ </div>
+</section>
+
+<style>
+.tr{background:var(--card);border:2px solid var(--blue);border-radius:20px;padding:clamp(14px,3vw,26px)}
+.tr .eq{font-family:Rubik;font-size:clamp(24px,4vw,34px);text-align:center;margin:16px 0;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lv{display:flex;gap:6px;flex-wrap:wrap}.lv button{border-color:var(--line);font-weight:800}.lv button.on{background:var(--org);border-color:var(--org);color:#fff}
+.kbox{background:var(--yel);border-radius:14px;padding:12px 16px;margin-top:14px;display:none}.kbox.on{display:block}
+.kbox .row{margin-top:6px}
+.streak{font-family:Rubik;color:var(--org);font-weight:600}
+</style>
+<section class="band" id="treener">
+ <div class="wrap">
+  <h2>Võrrandi treener</h2>
+  <p style="max-width:46em">Lõputult uusi võrrandeid. Lahenda paberil, kirjuta vastus. Täisarvulise vastuse järel tee kontroll – nagu kontrolltöös. Vastuseks sobib ka murd (nt <span class="m">5/6</span>) või kümnendmurd.</p>
+  <div class="tr">
+   <div class="lv" id="lv"></div>
+   <div class="eq" id="tEq"></div>
+   <div class="row" style="justify-content:center"><label for="tIn" class="m" style="font-size:22px">x =</label><input class="num" id="tIn" inputmode="decimal" autocomplete="off"><button class="btn" id="tCk">Kontrolli</button><button id="tSh">Näita lahendust</button><button id="tNx">Uus võrrand</button></div>
+   <p class="fb" id="tFb" style="text-align:center;min-height:1.6em"></p>
+   <div class="kbox" id="kbox"><b>Tee kontroll:</b> asenda <span class="m" id="kx"></span> algvõrrandisse ja arvuta pooled eraldi.
+    <div class="row"><label for="kV">Vasak pool =</label><input class="num" id="kV" inputmode="decimal" autocomplete="off"><label for="kP">Parem pool =</label><input class="num" id="kP" inputmode="decimal" autocomplete="off"><button id="kCk">Kontrolli</button></div>
+    <div id="kFb" style="margin-top:6px"></div></div>
+   <ul class="steps" id="tSteps" style="margin-top:12px"></ul>
+   <p class="streak" id="tSt" style="text-align:center"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.jbar{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:12px 0;border:2px solid var(--line)}
+.jbar div{display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;border-right:2px solid var(--card);overflow:hidden;white-space:nowrap}
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;margin-top:10px}
+.jg label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+</style>
+<section class="band" id="jaotus" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Võrdeline jaotamine</h2>
+  <div class="tr" style="border-color:var(--org)">
+   <p class="st" id="jQ" style="font-size:19px"></p>
+   <div class="jbar" id="jBar" aria-hidden="true"></div>
+   <div class="jg" id="jIn"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="jCk">Kontrolli</button><button id="jSh">Näita lahendust</button><button id="jNx">Uus ülesanne</button></div>
+   <div id="jFb" style="margin-top:10px"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tekst">
+ <div class="wrap">
+  <h2>Tekstülesanded võrdega</h2>
+  <div class="tr">
+   <p id="wQ" style="font-size:19px"></p>
+   <div class="row" id="wIn"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="wCk">Kontrolli</button><button id="wSh">Näita lahendust</button><button id="wNx">Uus ülesanne</button></div>
+   <div id="wFb" style="margin-top:10px"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#proov{background:var(--blue);color:#fff}#proov .intro{color:#e3e8ff;max-width:46em}
+.paper{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 10px 30px #0004}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.timer{font-family:Rubik;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.pq{border-bottom:1px solid var(--line);padding:16px 0}
+.pq .h{display:flex;justify-content:space-between;gap:12px;font-weight:800}.pq .h>span{color:var(--red);white-space:nowrap;font-family:Rubik;flex:none}
+.pq .eq{font-family:Rubik;font-size:22px;margin:8px 0;line-height:1.7}
+.sol{display:none;margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 14px}.done .sol{display:block}
+.sol select{font:inherit;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.sol .steps li{padding:5px 0}.sol .steps li .m{font-size:17px}
+.result{display:none;font-family:Rubik;font-size:22px;margin-top:18px;padding:16px;border-radius:14px;background:var(--yel)}.done .result{display:block}
+.yn button.on{background:var(--org);border-color:var(--org);color:#fff}
+.puz{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:10px 0}.puz svg{width:130px;height:130px}
+</style>
+<section class="band" id="proov">
+ <div class="wrap">
+  <h2>Proovikontrolltöö</h2>
+  <p class="intro">Sama ülesehitus ja punktid nagu päris töös, aga uued arvud. Lahenda paberil, kirjuta vastused siia. Lõpus kontrollib leht vastused, näitab täislahendused ja pakub punktid, mida saad ise muuta.</p>
+  <div class="paper" id="paper">
+   <div class="ph"><div><h3 style="margin:0">KT nr 3 · proovitöö</h3><span class="et">54 punkti + lisaülesanne · soovituslik aeg 45 min</span></div><div class="row"><span class="timer" id="tm">45:00</span><button id="tmB">Käivita taimer</button></div></div>
+   <div id="pw"></div>
+   <div class="pq"><div class="h"><b>Vormistus: töö on loetav, vastused lausena, ühikud kirjas</b><span>2 p</span></div><div class="sol" style="display:none" id="vfm"></div></div>
+   <div class="row" style="margin-top:18px"><button class="btn" id="fin">Lõpeta töö ja kontrolli</button><button id="tRes">Tühjenda</button></div>
+   <div class="result" id="res"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;min-height:52px}
+.pl input{width:22px;height:22px;accent-color:var(--ok);flex:none}.pl span{flex:1}.pl em{font-style:normal;color:var(--mut);white-space:nowrap}
+.pl:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.pl b{color:var(--org);white-space:nowrap;min-width:4.2em}
+</style>
+<section class="band" id="plaan" style="background:var(--soft)">
+ <div class="wrap" style="max-width:760px">
+  <h2>Plaan kuni parandustööni (17.12)</h2>
+  <p class="et">Minu soovitus: lühikesed ja iga päev, mitte kõik korraga.</p>
+  <div id="pl"></div>
+  <h3 style="margin-top:24px">Kordamisleht hommikuks</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Teema</th><th>Pea meeles</th></tr></thead><tbody>
+   <tr><td>Märk</td><td>Teisele poole viies märk muutub: +5 → −5, −3x → +3x</td></tr>
+   <tr><td>Sulud</td><td>Korruta iga liikmega: −0,2(x + 20) = −0,2x − 4</td></tr>
+   <tr><td>Koondamine</td><td>x-id x-idega, arvud arvudega. −4 − 0,2x jääb kaheks liikmeks!</td></tr>
+   <tr><td>Murrud</td><td>Korruta KÕIK liikmed ühise nimetajaga</td></tr>
+   <tr><td>Ristkorrutis</td><td>Ainult kui kummalgi pool üks murd; avaldis sulgudesse</td></tr>
+   <tr><td>Jagamine</td><td>100x = 4050 → x = 4050 : 100 = 40,5</td></tr>
+   <tr><td>Kontroll</td><td>Täisarvu korral alati! V ja P eraldi</td></tr>
+   <tr><td>Jaotamine</td><td>Ühikud → osad kokku → üks osa = kogus : osad → iga osa → kontroll</td></tr>
+   <tr><td>Vastus</td><td>Alati lausena ja ühikuga</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>{n=Math.round(n*10000)/10000;if(Object.is(n,-0))n=0;return (n<0?'−':'')+String(Math.abs(n)).replace('.',',')};
+const pn=n=>n<0?`(${fmt(n)})`:fmt(n);
+function term(k,v,first){if(Math.abs(k)<1e-9)return first?'0':'';const a=Math.abs(k),body=v?(Math.abs(a-1)<1e-9?'':fmt(a))+v:fmt(a);return first?(k<0?'−':'')+body:` ${k<0?'−':'+'} ${body}`}
+const lin=(a,b)=>Math.abs(a)<1e-9?fmt(b):term(a,'x',true)+term(b,'',false);
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function num(s){s=String(s).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');if(!s)return NaN;if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){const[a,b]=s.split('/');return +a/+b}return Number(s)}
+const near=(v,x)=>Math.abs(v-x)<1e-6||(Math.abs(v-x)<0.006&&String(v).includes('.'));
+const stepsHTML=(st,hidden)=>st.map(s=>`<li class="${hidden?'h':''} ${s[2]?'ans':''}"><span class="m">${s[0]}</span><span class="e">${s[1]||''}</span></li>`).join('');
+
+/* ---------- kaalumäng ---------- */
+let G,gm=0;
+function gNew(){let x,a,c,b,d;do{x=ri(1,6);a=ri(2,4);c=ri(0,a-1);b=ri(0,8);d=a*x+b-c*x}while(d<0||a+b>12||c+d>18||(c===0&&b===0));G={lx:a,ln:b,rx:c,rn:d,x};gm=0;gDraw('Mida teed esimesena? Vali tehe, mis kehtib mõlemale poolele.')}
+const side=(x,n)=>x===0&&n===0?'0':(x?(x===1?'':x)+'<b>x</b>':'')+(x&&n?' + ':'')+(n?n:'');
+function items(cx,xs,ns){let s='',k=0;const per=6,sz=28,g=4,w=per*(sz+g)-g;const tot=xs+ns;for(let i=0;i<tot;i++){const r=Math.floor(i/per),cnum=Math.min(per,tot-r*per),c=i%per,x0=cx-(cnum*(sz+g)-g)/2+c*(sz+g),y0=226-(r+1)*(sz+g);
+ s+=i<xs?`<rect x="${x0}" y="${y0}" width="${sz}" height="${sz}" rx="5" fill="#f26b1d" stroke="#b44a0f" stroke-width="1.5"/><text x="${x0+14}" y="${y0+20}" text-anchor="middle" font-family="Rubik" font-weight="600" font-size="16" fill="#fff">x</text>`:`<circle cx="${x0+14}" cy="${y0+14}" r="13" fill="#9aa1b3" stroke="#6b7186" stroke-width="1.5"/><text x="${x0+14}" y="${y0+19}" text-anchor="middle" font-family="Rubik" font-size="13" fill="#fff">1</text>`}return s}
+function gDraw(msg,bad){const s=$('bal');s.innerHTML=`<path d="M250 312h60l-30-190z" fill="#c9ced9"/><rect x="200" y="308" width="160" height="12" rx="6" fill="#aab1c0"/><rect x="40" y="104" width="480" height="10" rx="5" fill="#23306e"/><circle cx="280" cy="109" r="9" fill="#f26b1d"/>
+ <path d="M140 114L60 226M140 114L220 226M420 114L340 226M420 114L500 226" stroke="#8a91a5" stroke-width="2"/><path d="M30 226h220q-10 20-110 20T30 226Z" fill="#23306e"/><path d="M310 226h220q-10 20-110 20T310 226Z" fill="#23306e"/>
+ ${items(140,G.lx,G.ln)}${items(420,G.rx,G.rn)}<text x="140" y="280" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="16" fill="var(--mut)">vasak pool</text><text x="420" y="280" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="16" fill="var(--mut)">parem pool</text>`;
+ $('geq').innerHTML=`${side(G.lx,G.ln)} = ${side(G.rx,G.rn)}`;
+ const solved=(G.lx===1&&G.ln===0&&G.rx===0)||(G.rx===1&&G.rn===0&&G.lx===0);
+ const canD=(G.ln===0&&G.rx===0&&G.lx>1&&G.rn%G.lx===0)||(G.rn===0&&G.lx===0&&G.rx>1&&G.ln%G.rx===0);
+ $('gdiv').textContent=canD?`: ${G.lx>1?G.lx:G.rx} mõlemad pooled`:': jaga';
+ document.querySelectorAll('.ops button').forEach(b=>{const o=b.dataset.op;b.disabled=solved||(o==='x'&&!(G.lx&&G.rx))||(o==='1'&&!(G.ln&&G.rn))||(o==='5'&&!(G.ln>=5&&G.rn>=5))||(o==='d'&&!canD)});
+ $('gmsg').innerHTML=solved?`<span class="fb g">Lahendatud! x = ${G.lx?G.rn:G.ln}. Kontroll: asenda algvõrrandisse – kaal on tasakaalus.</span>`:(msg||'');$('gmsg').className='gmsg'+(bad?' shake':'');
+ $('gcnt').textContent=gm?`Tehteid: ${gm}`:''}
+document.querySelector('.ops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=b.dataset.op;gm++;let m='';
+ if(o==='x'){G.lx--;G.rx--;m='Võtsid mõlemalt kausilt ühe x-i. Kaal on endiselt tasakaalus.'}
+ else if(o==='1'){G.ln--;G.rn--;m='Võtsid mõlemalt ühe kuuli.'}
+ else if(o==='5'){G.ln-=5;G.rn-=5;m='Võtsid mõlemalt 5 kuuli.'}
+ else{if(G.lx>1){const k=G.lx;G.lx=1;G.rn/=k;m=`Jagasid mõlemad pooled ${k}-ga.`}else{const k=G.rx;G.rx=1;G.ln/=k;m=`Jagasid mõlemad pooled ${k}-ga.`}}
+ gDraw(m)});
+$('gnew').addEventListener('click',gNew);gNew();
+
+/* ---------- töö lahendused ---------- */
+const W=[
+ {t:'1a',st:`<span class="m">10x − 3 + 5 = −4 + 3x + x</span>`,s:[['10x − 3x − x = −4 + 3 − 5','x-iga liikmed vasakule, arvud paremale. Viimisel muutub märk: −3 → +3, +5 → −5, +3x → −3x, +x → −x.'],['6x = −6','Koonda: 10 − 3 − 1 = 6 ja −4 + 3 − 5 = −6.'],['x = −6 : 6','Jaga x-i kordajaga 6.'],['x = −1','Vastus on täisarv → tee kontroll!',1],['V: 10 · (−1) − 3 + 5 = −10 − 3 + 5 = −8','Kontroll, vasak pool'],['P: −4 + 3 · (−1) + (−1) = −4 − 3 − 1 = −8','Kontroll, parem pool'],['−8 = −8 ✓','Klapib!',1]],w:'Kordaja tuli kirja 7, aga 10 − 3 − 1 = <b>6</b>. Vastus ja kontroll jäid kirjutamata.'},
+ {t:'1b',st:`<span class="m">−0,2(x + 20) − 6,8 = −0,6(−x)</span>`,s:[['−0,2x − 4 − 6,8 = 0,6x','Ava sulud: −0,2 · x = −0,2x; −0,2 · 20 = −4; −0,6 · (−x) = +0,6x.'],['−0,2x − 10,8 = 0,6x','Koonda vasakul ainult arvud: −4 − 6,8 = −10,8. x-liige jääb eraldi!'],['−0,2x − 0,6x = 10,8','x-id vasakule, arv paremale (märgid muutuvad).'],['−0,8x = 10,8','Koonda.'],['x = 10,8 : (−0,8)','Jaga kordajaga.'],['x = −13,5','Ei ole täisarv → kontrolli ei nõuta.',1]],w:'Kirjutati <b>−4,2x</b>, aga −4 ja −0,2x ei saa kokku liita – üks on arv, teine x-liige.'},
+ {t:'1c',st:`<span class="m">${F('4','3x + 3')} = ${F('2,4','3,3')}</span>`,s:[['4 · 3,3 = 2,4 · (3x + 3)','Kummalgi pool on üks murd → võrde põhiomadus. Avaldis 3x + 3 läheb sulgudesse!'],['13,2 = 7,2x + 7,2','Arvuta ja ava sulud: 2,4 · 3x = 7,2x; 2,4 · 3 = 7,2.'],['13,2 − 7,2 = 7,2x','Vii arv vasakule.'],['6 = 7,2x','Koonda.'],['x = 6 : 7,2 = 60 : 72 = 5/6','Jaga. Taanda murd 12-ga.'],['x = 5/6 ≈ 0,83','Ei ole täisarv → kontrolli ei nõuta.',1]],w:'Ristkorrutamisel jäi 3x + 3 sulgudeta ja korrutati ainult üks osa. <b>Avaldis alati sulgudesse!</b>'},
+ {t:'1d',st:`<span class="m">2 + ${F('x + 6','5')} = ${F('x','3')}</span>`,s:[[`15 · 2 + 15 · ${F('x + 6','5')} = 15 · ${F('x','3')}`,'Ühine nimetaja on 15. Korruta KÕIK liikmed 15-ga – ka 2!'],['30 + 3(x + 6) = 5x','15 : 5 = 3 ja 15 : 3 = 5.'],['30 + 3x + 18 = 5x','Ava sulud.'],['3x − 5x = −30 − 18','x-id vasakule, arvud paremale.'],['−2x = −48','Koonda.'],['x = −48 : (−2) = 24','Jaga.',1],[`V: 2 + ${F('24 + 6','5')} = 2 + 6 = 8`,'Kontroll, vasak pool'],[`P: ${F('24','3')} = 8`,'Kontroll, parem pool'],['8 = 8 ✓','Klapib!',1]],w:'Tehti ristkorrutis, kuigi vasakul oli veel <b>„2 +“</b>. Ristkorrutada tohib ainult, kui kummalgi pool on ainult üks murd.'},
+ {t:'Ül 2',st:'Auto kütusekulu on 4,5 liitrit 100 km kohta. Paaki mahub 40 liitrit. Kas paagitäiega saab sõita 900 km?',s:[['4,5 l — 100 km<br>x l — 900 km','Võre: mis vastab millele.'],[`${F('x','900')} = ${F('4,5','100')}`,'Mida rohkem km, seda rohkem kütust → võrdeline.'],['100x = 4,5 · 900','Võrde põhiomadus.'],['100x = 4050',''],['x = 4050 : 100 = 40,5 (l)','Jaga 100-ga – ei pea midagi teisele poole viima.'],['40,5 l > 40 l','Võrdle paagiga.'],['Vastus: ei saa, kütust jääb puudu 0,5 liitrit.','Vastus lausena!',1]],w:'<b>100x = 4050</b> järel viidi liikmeid asjata ümber ja jagamine läks segi. Vastus jäi kirjutamata (−2 p).'},
+ {t:'Ül 3',st:'Smuuti: maasikad, mustikad, vaarikad, banaanid vahekorras 6 : 5 : 3 : 2. Mitu grammi igaüht, et kokku saada 0,8 kg?',s:[['0,8 kg = 800 g','Küsitakse grammides → teisenda kohe!'],['6 + 5 + 3 + 2 = 16 osa','Osad kokku.'],['1 osa = 800 : 16 = 50 g','Kogus JAGATUD osade arvuga.'],['maasikad 6 · 50 = 300 g','',1],['mustikad 5 · 50 = 250 g','',1],['vaarikad 3 · 50 = 150 g','',1],['banaanid 2 · 50 = 100 g','',1],['300 + 250 + 150 + 100 = 800 g ✓','Kontroll klapib.'],['Vastus: 300 g maasikaid, 250 g mustikaid, 150 g vaarikaid ja 100 g banaane.','',1]],w:'Arvutati <b>0,8 · 16</b> (korrutati), aga üks osa = 800 : 16. Kontroll andis 187,8 ≠ 800 – see oli märk, et midagi on valesti.'},
+ {t:'Lisa',st:'Kolmnurkades: ring 13, ruudud 5 ja 8 → 27; ring 7, ruudud 10 ja 8 → 73; ring 31, ruudud 41 ja 24 → ?',s:[['5 · 8 − 13 = 27 ✓','Korruta ruudud ja lahuta ring.'],['10 · 8 − 7 = 73 ✓','Reegel kehtib.'],['41 · 24 − 31 = 984 − 31 = 953','Tühja kolmnurka tuleb 953.',1]],w:'See oli õigesti tehtud!'}];
+let wi=0;
+$('wTabs').innerHTML=W.map((w,i)=>`<button data-w="${i}">${w.t}</button>`).join('');
+function wShow(){document.querySelectorAll('#wTabs button').forEach((b,i)=>b.classList.toggle('on',i===wi));const w=W[wi];
+ $('wBox').innerHTML=`<div class="ws"><div class="st">${w.st}</div><ul class="steps" id="wSt">${stepsHTML(w.s,true)}</ul><div class="ctr"><button class="btn" id="wNext">Näita järgmist sammu</button><button id="wAll">Näita kõiki</button><button id="wHide">Peida</button></div><div class="wbox"><b>Eelmises töös:</b> ${w.w}</div></div>`}
+$('wTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wi=+b.dataset.w;wShow()});
+$('wBox').addEventListener('click',e=>{const id=e.target.id,li=[...document.querySelectorAll('#wSt li')];if(id==='wNext'){const h=li.find(x=>x.classList.contains('h'));if(h)h.classList.remove('h')}else if(id==='wAll')li.forEach(x=>x.classList.remove('h'));else if(id==='wHide')li.forEach(x=>x.classList.add('h'))});
+wShow();
+
+/* ---------- kiirküsimused ---------- */
+const MC=[['−0,2(x + 20) = ?',['−0,2x − 4','−0,2x + 20','−4,2x','−0,2x + 4'],0],['−0,6(−x) = ?',['−0,6x','0,6x','−0,6 − x'],1],['3(x − 5) = ?',['3x − 5','3x − 15','3x + 15'],1],['−2(x − 4) = ?',['−2x − 8','−2x + 8','2x + 8'],1],['Kas −4 − 0,2x saab koondada üheks liikmeks?',['Jah: −4,2x','Ei, arv ja x-liige jäävad eraldi','Jah: −4,2'],1],['10x − 3x − x = ?',['7x','6x','8x'],1],['7x − 2 + 3x + 5 = ?',['13x','10x + 3','10x − 7'],1],['Kui viid +5 võrrandi teisele poole, saab sellest:',['+5','−5','5x'],1],['100x = 4050. x = ?',['4050','40,5','405'],1],['−0,8x = 10,8. x = ?',['13,5','−13,5','−10'],1],[`2 + ${F('x + 6','5')} = ${F('x','3')}. Õige esimene samm?`,['Ristkorruta: 3(x + 6) = 5x','Korruta kõik liikmed 15-ga','Lahuta 2 ainult vasakult'],1],[`${F('4','3x + 3')} = ${F('2,4','3,3')}. Õige ristkorrutis?`,['4 · 3,3 = 2,4 · (3x + 3)','4 · 3,3 = 2,4 · 3x + 3','4 · 2,4 = 3,3 · (3x + 3)'],0],['Millal on kontroll kohustuslik?',['Alati, kui vastus on täisarv','Ainult murdude korral','Mitte kunagi'],0],['x = −1. Mis on 10x − 3 + 5 väärtus?',['12','−8','−18'],1],['0,8 kg = ?',['80 g','800 g','8000 g'],1],['6 : 5 : 3 : 2, kokku 800 g. Üks osa = ?',['12,8 g','50 g','133 g'],1]];
+let mA={};
+function mc(){$('mc').innerHTML=MC.map((m,i)=>{const a=mA[i],d=a!==undefined;return `<div class="item"><div class="q">${i+1}. <span class="m" style="white-space:normal">${m[0]}</span></div><div class="opts">${m[1].map((o,j)=>`<button data-i="${i}" data-v="${j}" ${d?'disabled':''} class="${d?(j===m[2]?'right':j===a?'wrong':''):''}">${o}</button>`).join('')}</div>${d?`<div class="fb ${a===m[2]?'g':'b'}" style="margin-top:6px">${a===m[2]?'Õige!':'Õige on: '+m[1][m[2]]}</div>`:''}</div>`}).join('');
+ const c=Object.entries(mA).filter(([i,v])=>MC[i][2]===v).length;$('mcS').textContent=`${c}/${MC.length} õiget`}
+$('mc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mA[b.dataset.i]=+b.dataset.v;mc()});$('mcR').addEventListener('click',()=>{mA={};mc()});mc();
+
+/* ---------- võrrandi generaatorid ---------- */
+function g1(){const a=pick([2,3,4,5,6,7,8,9,-2,-3,-4,-5]),x=ri(-9,9)||3,b=ri(-20,20)||5,c=a*x+b;
+ return {eq:`${lin(a,b)} = ${fmt(c)}`,x,steps:[[`${lin(a,0)} = ${fmt(c)}${term(-b,'',false)}`,'Vii arv teisele poole – märk muutub.'],[`${lin(a,0)} = ${fmt(c-b)}`,'Arvuta.'],[`x = ${fmt(c-b)} : ${pn(a)}`,'Jaga x-i kordajaga.'],[`x = ${fmt(x)}`,'',1]],V:`${fmt(a)} · ${pn(x)}${term(b,'',false)}`,P:fmt(c),Lv:a*x+b,Rv:c}}
+function g2(){let a,c;do{a=ri(2,9);c=pick([-4,-3,-2,-1,1,2,3,4,5,6])}while(a===c);const x=ri(-8,8)||2,b=ri(-15,15),d=a*x+b-c*x;
+ return {eq:`${lin(a,b)} = ${lin(c,d)}`,x,steps:[[`${term(a,'x',true)}${term(-c,'x',false)} = ${fmt(d)}${term(-b,'',false)}`,'x-id vasakule, arvud paremale. Viimisel muutub märk.'],[`${lin(a-c,0)} = ${fmt(d-b)}`,'Koonda: x-id omavahel, arvud omavahel.'],[`x = ${fmt(d-b)} : ${pn(a-c)}`,'Jaga x-i kordajaga.'],[`x = ${fmt(x)}`,'',1]],V:`${fmt(a)} · ${pn(x)}${term(b,'',false)}`,P:`${fmt(c)} · ${pn(x)}${term(d,'',false)}`,Lv:a*x+b,Rv:c*x+d}}
+function g3(){let k,p;do{k=pick([-4,-3,-2,2,3,4,5,-0.5,0.5]);p=pick([-3,-2,-1,1,2,3,4,6])}while(k===p);const m=ri(-9,9)||4,n=ri(-12,12),x=k%1?2*(ri(-5,5)||1):(ri(-6,6)||1),q=k*(x+m)+n-p*x,km=k*m;
+ return {eq:`${fmt(k)}(${lin(1,m)})${term(n,'',false)} = ${lin(p,q)}`,x,steps:[[`${lin(k,km)}${term(n,'',false)} = ${lin(p,q)}`,`Ava sulud: ${fmt(k)} · x ja ${fmt(k)} · ${pn(m)} = ${fmt(km)}.`],[`${lin(k,km+n)} = ${lin(p,q)}`,'Koonda vasakul arvud.'],[`${term(k,'x',true)}${term(-p,'x',false)} = ${fmt(q)}${term(-(km+n),'',false)}`,'x-id vasakule, arvud paremale.'],[`${lin(k-p,0)} = ${fmt(q-km-n)}`,'Koonda.'],[`x = ${fmt(q-km-n)} : ${pn(k-p)}`,'Jaga.'],[`x = ${fmt(x)}`,'',1]],V:`${fmt(k)} · (${pn(x)}${term(m,'',false)})${term(n,'',false)}`,P:`${fmt(p)} · ${pn(x)}${term(q,'',false)}`,Lv:k*(x+m)+n,Rv:p*x+q}}
+function g4(){let q,s,x,p,r;do{q=pick([2,3,4,5,6]);s=pick([2,3,4,5,6]);if(q===s)continue;x=s*(ri(-6,8)||2);p=0;for(let t=1;t<=12;t++)if((x+t)%q===0){p=t;break}r=x/s-(x+p)/q}while(q===s||!p||r===0||Math.abs(r)>12);
+ const L=q*s/gcd(q,s),A=L/q,B=L/s;
+ return {eq:`${fmt(r)} + ${F(lin(1,p),q)} = ${F('x',s)}`,x,steps:[[`${L} · ${pn(r)} + ${L} · ${F(lin(1,p),q)} = ${L} · ${F('x',s)}`,`Ühine nimetaja on ${L}. Korruta KÕIK liikmed ${L}-ga – ka ${fmt(r)}!`],[`${fmt(L*r)} + ${A===1?'':A}(${lin(1,p)}) = ${lin(B,0)}`,'Taanda murrud.'],[`${fmt(L*r)}${term(A,'x',false)}${term(A*p,'',false)} = ${lin(B,0)}`,'Ava sulud.'],[`${term(A,'x',true)}${term(-B,'x',false)} = ${fmt(-L*r)}${term(-A*p,'',false)}`,'x-id vasakule, arvud paremale.'],[`${lin(A-B,0)} = ${fmt(-L*r-A*p)}`,'Koonda.'],[`x = ${fmt(-L*r-A*p)} : ${pn(A-B)}`,'Jaga.'],[`x = ${fmt(x)}`,'',1]],V:`${fmt(r)} + (${pn(x)}${term(p,'',false)}) : ${q}`,P:`${pn(x)} : ${s}`,Lv:r+(x+p)/q,Rv:x/s}}
+function g5(){let b,c,x,D;do{b=pick([2,3,4,5]);c=ri(-6,9);x=ri(-4,6);D=b*x+c}while(D===0);const a=pick([2,3,4,5,6]),m=pick([0.5,1.5,2,3]),d=a*m,e=D*m;
+ return {eq:`${F(a,lin(b,c))} = ${F(fmt(d),fmt(e))}`,x,steps:[[`${a} · ${pn(e)} = ${fmt(d)} · (${lin(b,c)})`,'Kummalgi pool üks murd → ristkorrutis. Avaldis sulgudesse!'],[`${fmt(a*e)} = ${lin(d*b,d*c)}`,'Arvuta ja ava sulud.'],[`${fmt(a*e)}${term(-d*c,'',false)} = ${lin(d*b,0)}`,'Vii arv vasakule.'],[`${fmt(a*e-d*c)} = ${lin(d*b,0)}`,'Koonda.'],[`x = ${fmt(a*e-d*c)} : ${pn(d*b)}`,'Jaga.'],[`x = ${fmt(x)}`,'',1]],V:`${a} : (${b} · ${pn(x)}${term(c,'',false)})`,P:`${fmt(d)} : ${pn(e)}`,Lv:a/D,Rv:d/e}}
+const LV=[['1 · ax + b = c',g1],['2 · x mõlemal pool',g2],['3 · sulud',g3],['4 · murrud',g4],['5 · võrre',g5]];
+let lvl=1,cur=null,streak=0;
+$('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i}">${l[0]}</button>`).join('');
+function tNew(){cur=LV[lvl][1]();$('tEq').innerHTML=cur.eq.replace(/ = /,' = ');$('tEq').className='eq m';$('tIn').value='';$('tIn').className='num';$('tFb').textContent='';$('tFb').className='fb';$('kbox').classList.remove('on');$('tSteps').innerHTML='';$('kV').value='';$('kP').value='';$('kV').className='num';$('kP').className='num';$('kFb').innerHTML='';
+ document.querySelectorAll('#lv button').forEach((b,i)=>b.classList.toggle('on',i===lvl))}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;tNew()});
+$('tCk').addEventListener('click',()=>{const v=num($('tIn').value);if(isNaN(v)){$('tFb').textContent='Kirjuta vastus arvuna.';$('tFb').className='fb b';return}
+ const ok=near(v,cur.x);$('tIn').className='num '+(ok?'right':'wrong');
+ if(ok){streak++;const int=Number.isInteger(cur.x);$('tFb').textContent=int?'Õige! Nüüd tee kontroll ↓':'Õige! (Vastus pole täisarv – kontrolli ei nõuta, aga võid teha.)';$('tFb').className='fb g';$('kx').textContent='x = '+fmt(cur.x);$('kbox').classList.add('on')}
+ else{streak=0;$('tFb').textContent='Veel mitte. Kontrolli märke ja koondamist või vaata lahendust.';$('tFb').className='fb b'}
+ $('tSt').textContent=streak>1?`${streak} õiget järjest!`:''});
+$('tIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('tCk').click()});
+$('tSh').addEventListener('click',()=>{$('tSteps').innerHTML=stepsHTML(cur.steps,false)});
+$('tNx').addEventListener('click',tNew);
+$('kCk').addEventListener('click',()=>{const v=num($('kV').value),p=num($('kP').value),okV=Math.abs(v-cur.Lv)<0.011,okP=Math.abs(p-cur.Rv)<0.011;
+ $('kV').className='num '+(okV?'right':'wrong');$('kP').className='num '+(okP?'right':'wrong');
+ const r=x=>Math.round(x*1000)/1000;
+ $('kFb').innerHTML=`<div class="m" style="white-space:normal">V: ${cur.V} = ${fmt(r(cur.Lv))}</div><div class="m" style="white-space:normal">P: ${cur.P} = ${fmt(r(cur.Rv))}</div><div class="fb ${okV&&okP?'g':'b'}">${okV&&okP?`Kontroll tehtud: ${fmt(r(cur.Lv))} = ${fmt(r(cur.Rv))} ✓`:'Vaata, kus arvutus erines. Negatiivne arv pane asendamisel sulgudesse!'}</div>`});
+tNew();
+
+/* ---------- võrdeline jaotamine ---------- */
+const CTX=[['Smuuti','maasikaid','mustikaid','vaarikaid','banaane'],['Puuviljasalat','õunu','pirne','viinamarju','apelsine'],['Müsli','kaerahelbeid','rosinaid','pähkleid','seemneid'],['Koogitainas','jahu','suhkrut','võid','kakaod']];
+const COL=['#f26b1d','#23306e','#d33a2c','#2a9d6f'];
+let J;
+function jNew(){const c=pick(CTX),n=ri(3,4),r=Array.from({length:n},()=>ri(1,7)),u=pick([10,20,25,40,50,60,75,100]),S=r.reduce((a,b)=>a+b,0),tot=S*u;
+ const kg=tot%100===0&&Math.random()<.75;J={c,r,u,S,tot,kg};
+ $('jQ').innerHTML=`${c[0]} tehakse nii, et ${c.slice(1,n+1).join(', ').replace(/, ([^,]*)$/,' ja $1')} on vahekorras <b class="m">${r.join(' : ')}</b>. Mitu <b>grammi</b> igaüht tuleb võtta, et kokku saada <b class="m">${kg?fmt(tot/1000)+' kg':tot+' g'}</b>?`;
+ $('jBar').innerHTML=r.map((v,i)=>`<div style="flex:${v};background:${COL[i]}">${v} osa</div>`).join('');
+ $('jIn').innerHTML=`<label>Kogus grammides <input class="num" data-k="t" inputmode="decimal"></label><label>Osi kokku <input class="num" data-k="s" inputmode="decimal"></label><label>Üks osa (g) <input class="num" data-k="u" inputmode="decimal"></label>`+r.map((v,i)=>`<label>${c[i+1]} (g) <input class="num" data-k="p${i}" inputmode="decimal"></label>`).join('');
+ $('jFb').innerHTML=''}
+function jSol(){const {c,r,u,S,tot,kg}=J;return `<ul class="steps">${stepsHTML([...(kg?[[`${fmt(tot/1000)} kg = ${tot} g`,'Teisenda grammideks.']]:[]),[`${r.join(' + ')} = ${S} osa`,'Osad kokku.'],[`1 osa = ${tot} : ${S} = ${u} g`,'Kogus jagatud osade arvuga.'],...r.map((v,i)=>[`${c[i+1]}: ${v} · ${u} = ${v*u} g`,'',1]),[`${r.map(v=>v*u).join(' + ')} = ${tot} g ✓`,'Kontroll.']],false)}</ul>`}
+$('jCk').addEventListener('click',()=>{const exp={t:J.tot,s:J.S,u:J.u};J.r.forEach((v,i)=>exp['p'+i]=v*J.u);let all=true;
+ document.querySelectorAll('#jIn input').forEach(inp=>{const ok=Math.abs(num(inp.value)-exp[inp.dataset.k])<1e-6;inp.className='num '+(ok?'right':'wrong');if(!ok)all=false});
+ $('jFb').innerHTML=all?'<p class="fb g">Kõik õige! Ära unusta vastust lausena kirjutada.</p>':'<p class="fb b">Mõni arv pole veel õige. Kas teisendasid kg grammideks? Kas jagasid (mitte korrutasid)?</p>'});
+$('jSh').addEventListener('click',()=>{$('jFb').innerHTML=jSol()});$('jNx').addEventListener('click',jNew);jNew();
+
+/* ---------- tekstülesanded ---------- */
+let T;
+function wNew(){const k=ri(0,2);
+ if(k===0){let c,D,Tk,need;do{c=pick([4,4.5,5,5.5,6,6.5,7,8]);D=pick([300,400,450,500,600,700,750,800,900,1000]);Tk=pick([35,40,45,50,55,60]);need=c*D/100}while(need===Tk||Math.abs(need-Tk)>12);
+  T={k,need,ok:need<=Tk,q:`Auto kütusekulu on ${fmt(c)} liitrit 100 km kohta. Paaki mahub ${Tk} liitrit. Mitu liitrit kulub ${D} km sõitmiseks? Kas paagitäiega saab sõita ${D} km?`,
+  sol:[[`${fmt(c)} l — 100 km<br>x l — ${D} km`,'Võre'],[`${F('x',D)} = ${F(fmt(c),100)}`,'Võrdeline seos'],[`100x = ${fmt(c)} · ${D} = ${fmt(c*D)}`,'Võrde põhiomadus'],[`x = ${fmt(c*D)} : 100 = ${fmt(need)} l`,'Jaga 100-ga',1],[`${fmt(need)} l ${need<=Tk?'≤':'>'} ${Tk} l`,'Võrdle paagiga'],[`Vastus: ${need<=Tk?`saab, kütust jääb üle ${fmt(Tk-need)} l`:`ei saa, kütust jääb puudu ${fmt(need-Tk)} l`}.`,'',1]]};
+  $('wIn').innerHTML=`<label for="w1">Kulub liitrit:</label><input class="num" id="w1" inputmode="decimal"><span class="opts yn" id="wyn"><button data-y="1">Saab</button><button data-y="0">Ei saa</button></span>`}
+ else if(k===1){const up=pick([1.2,1.5,2.4,3,3.5,4.8,0.8]),q1=ri(2,5);let q2;do{q2=ri(2,9)}while(q2===q1);const P=Math.round(up*q1*100)/100,ans=Math.round(up*q2*100)/100;
+  T={k,ans,q:`${q1} kg õunu maksab ${fmt(P)} €. Mitu eurot maksab ${q2} kg samu õunu?`,sol:[[`${q1} kg — ${fmt(P)} €<br>${q2} kg — x €`,'Võre'],[`${F('x',fmt(P))} = ${F(q2,q1)}`,'Rohkem kg → rohkem raha: võrdeline'],[`${q1}x = ${fmt(P)} · ${q2} = ${fmt(P*q2)}`,'Võrde põhiomadus'],[`x = ${fmt(P*q2)} : ${q1} = ${fmt(ans)} €`,'',1],[`Vastus: ${q2} kg õunu maksab ${fmt(ans)} €.`,'',1]]};
+  $('wIn').innerHTML=`<label for="w1">x =</label><input class="num" id="w1" inputmode="decimal"> €`}
+ else{const v=pick([12,14,15,16,18,20]),t1=ri(2,4);let t2;do{t2=ri(2,6)}while(t2===t1);const s1=v*t1,ans=v*t2;
+  T={k,ans,q:`Jalgrattur sõidab ${t1} tunniga ${s1} km. Mitu kilomeetrit sõidab ta samal kiirusel ${t2} tunniga?`,sol:[[`${t1} h — ${s1} km<br>${t2} h — x km`,'Võre'],[`${F('x',s1)} = ${F(t2,t1)}`,'Rohkem aega → pikem tee: võrdeline'],[`${t1}x = ${s1} · ${t2} = ${s1*t2}`,'Võrde põhiomadus'],[`x = ${s1*t2} : ${t1} = ${ans} km`,'',1],[`Vastus: ${t2} tunniga sõidab ta ${ans} km.`,'',1]]};
+  $('wIn').innerHTML=`<label for="w1">x =</label><input class="num" id="w1" inputmode="decimal"> km`}
+ $('wQ').textContent=T.q;$('wFb').innerHTML='';T.y=null}
+$('wIn').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;T.y=+b.dataset.y;document.querySelectorAll('#wyn button').forEach(x=>x.classList.toggle('on',x===b))});
+$('wCk').addEventListener('click',()=>{const v=num($('w1').value);let ok;
+ if(T.k===0){const a=near(v,T.need),y=T.y===(T.ok?1:0);$('w1').className='num '+(a?'right':'wrong');ok=a&&y;$('wFb').innerHTML=`<p class="fb ${ok?'g':'b'}">${ok?'Õige! Nüüd kirjuta vastus lausena.':!a?'Liitrite arv pole õige – koosta võre ja võrrand.':'Liitrid on õiged, aga võrdle neid paagi mahuga!'}</p>`}
+ else{ok=near(v,T.ans);$('w1').className='num '+(ok?'right':'wrong');$('wFb').innerHTML=`<p class="fb ${ok?'g':'b'}">${ok?'Õige! Kirjuta vastus lausena.':'Veel mitte – vaata lahendust.'}</p>`}});
+$('wSh').addEventListener('click',()=>{$('wFb').innerHTML=`<ul class="steps">${stepsHTML(T.sol,false)}</ul>`});$('wNx').addEventListener('click',wNew);wNew();
+
+/* ---------- proovitöö ---------- */
+const PW=[
+ {id:'a',p:9,t:'Ülesanne 1a. Lahenda võrrand ja tee kontroll (kui vastus on täisarv).',eq:'7x − 2 + 8 = −6 + 2x + x',x:-3,k:[-15,-15],sol:[['7x − 2x − x = −6 + 2 − 8','x-id vasakule, arvud paremale'],['4x = −12','Koonda'],['x = −12 : 4 = −3','',1],['V: 7 · (−3) − 2 + 8 = −21 − 2 + 8 = −15',''],['P: −6 + 2 · (−3) + (−3) = −6 − 6 − 3 = −15',''],['−15 = −15 ✓','',1]],pts:(x,k)=>(x?5:0)+(k?4:0)},
+ {id:'b',p:6,t:'Ülesanne 1b. Lahenda võrrand.',eq:'−0,5(x + 10) − 4 = −0,3(−x)',x:-11.25,sol:[['−0,5x − 5 − 4 = 0,3x','Ava sulud'],['−0,5x − 9 = 0,3x','Koonda arvud (x jääb eraldi!)'],['−0,5x − 0,3x = 9',''],['−0,8x = 9',''],['x = 9 : (−0,8) = −11,25','Pole täisarv – kontrolli ei nõuta',1]],pts:x=>x?6:0},
+ {id:'c',p:6,t:'Ülesanne 1c. Lahenda võrrand.',eq:`${F('3','2x + 4')} = ${F('1,5','2,5')}`,x:0.5,sol:[['3 · 2,5 = 1,5 · (2x + 4)','Ristkorrutis, avaldis sulgudesse'],['7,5 = 3x + 6',''],['7,5 − 6 = 3x → 1,5 = 3x',''],['x = 1,5 : 3 = 0,5','',1]],pts:x=>x?6:0},
+ {id:'d',p:12,t:'Ülesanne 1d. Lahenda võrrand ja tee kontroll.',eq:`3 + ${F('x + 2','4')} = ${F('x','2')}`,x:14,k:[7,7],sol:[[`4 · 3 + 4 · ${F('x + 2','4')} = 4 · ${F('x','2')}`,'Ühine nimetaja 4 – korruta KÕIK liikmed'],['12 + x + 2 = 2x',''],['x − 2x = −12 − 2',''],['−x = −14 → x = 14','',1],[`V: 3 + ${F('14 + 2','4')} = 3 + 4 = 7`,''],[`P: ${F('14','2')} = 7`,''],['7 = 7 ✓','',1]],pts:(x,k)=>(x?8:0)+(k?4:0)},
+ {id:'e',p:8,t:'Ülesanne 2. Lahenda tekstülesanne võrrandi abil.',eq:'Auto kütusekulu on 6 liitrit 100 km kohta. Paaki mahub 45 liitrit. Kas paagitäiega saab sõita 800 km?',x:48,yn:0,sol:[['6 l — 100 km; x l — 800 km','Võre'],[`${F('x','800')} = ${F('6','100')}`,''],['100x = 4800 → x = 48 l','',1],['48 l > 45 l',''],['Vastus: ei saa, kütust jääb puudu 3 liitrit.','',1]],pts:(x,y)=>(x?5:0)+(y?3:0)},
+ {id:'f',p:11,t:'Ülesanne 3. Lahenda tekstülesanne.',eq:'Puuviljasalatisse võetakse õunu, pirne, viinamarju ja banaane vahekorras 5 : 4 : 2 : 1. Mitu grammi igaüht tuleb võtta, et kokku saada 1,2 kg salatit?',parts:['õunu','pirne','viinamarju','banaane'],ans:[500,400,200,100],sol:[['1,2 kg = 1200 g','Ühikud'],['5 + 4 + 2 + 1 = 12 osa',''],['1 osa = 1200 : 12 = 100 g',''],['õunad 500 g, pirnid 400 g, viinamarjad 200 g, banaanid 100 g','',1],['500 + 400 + 200 + 100 = 1200 g ✓','Kontroll'],['Vastus: 500 g õunu, 400 g pirne, 200 g viinamarju ja 100 g banaane.','',1]]},
+ {id:'g',p:1,t:'Lisaülesanne (+1 p). Leia reegel ja arv tühja kolmnurka.',puz:[[6,4,9,15],[3,9,5,22],[12,7,8,null]],x:44,sol:[['4 · 9 − 6 = 30? ei… ruudud korrutada, ring lahutada:','Proovi reeglit, mis töös oli'],['4 · 6 − 9 = 15 ✓; 9 · 5 − 3 = 42? ✗',''],['Reegel: ruut · ruut − ring','']]}];
+/* lisaülesande arvud: ring, vasak ruut, parem ruut, kolmnurk = ruut·ruut − ring */
+PW[6].puz=[[9,4,6,15],[23,5,9,22],[12,7,8,null]];PW[6].x=44;PW[6].sol=[['4 · 6 − 9 = 15 ✓','Ruudud korrutada, ring lahutada'],['5 · 9 − 23 = 22 ✓','Reegel kehtib'],['7 · 8 − 12 = 56 − 12 = 44','Tühja kolmnurka tuleb 44',1]];
+const puzSVG=(c,a,b,t)=>`<svg viewBox="0 0 130 130"><circle cx="65" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/><text x="65" y="30" text-anchor="middle" font-family="Rubik" font-size="16" fill="currentColor">${c}</text><rect x="6" y="42" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="23" y="65" text-anchor="middle" font-family="Rubik" font-size="15" fill="currentColor">${a}</text><rect x="90" y="42" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"/><text x="107" y="65" text-anchor="middle" font-family="Rubik" font-size="15" fill="currentColor">${b}</text><path d="M65 82L100 126H30Z" fill="none" stroke="currentColor" stroke-width="2"/><text x="65" y="118" text-anchor="middle" font-family="Rubik" font-size="16" fill="var(--org)">${t??'?'}</text></svg>`;
+$('pw').innerHTML=PW.map(q=>{let inp='';
+ if(q.id==='e')inp=`<div class="row"><label for="pe">Kulub liitrit:</label><input class="num" id="pe" inputmode="decimal"><span class="opts yn" id="pyn"><button data-y="1">Saab</button><button data-y="0">Ei saa</button></span></div>`;
+ else if(q.id==='f')inp=`<div class="jg">${q.parts.map((p,i)=>`<label>${p} (g) <input class="num" id="pf${i}" inputmode="decimal"></label>`).join('')}</div>`;
+ else inp=`<div class="row"><label for="p${q.id}" class="m">${q.id==='g'?'Tühja kolmnurka:':'x ='}</label><input class="num" id="p${q.id}" inputmode="decimal"></div>`+(q.k?`<div class="row" style="margin-top:6px"><span class="et">Kontroll:</span><label for="p${q.id}V">V =</label><input class="num" id="p${q.id}V" inputmode="decimal"><label for="p${q.id}P">P =</label><input class="num" id="p${q.id}P" inputmode="decimal"></div>`:'');
+ return `<div class="pq"><div class="h">${q.t}<span>${q.p} p</span></div><div class="eq ${q.puz?'':'m'}" style="${q.id==='e'||q.id==='f'?'font-family:Nunito;font-size:18px':''};white-space:normal">${q.puz?`<div class="puz">${q.puz.map(z=>puzSVG(...z)).join('')}</div>`:q.eq}</div>${inp}<div class="sol" id="s${q.id}"></div></div>`}).join('');
+let yn=null;$('pyn').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;yn=+b.dataset.y;document.querySelectorAll('#pyn button').forEach(x=>x.classList.toggle('on',x===b))});
+function mark(id,ok){$(id).className='num '+(ok?'right':'wrong');return ok}
+function finish(){PW.forEach(q=>{let sug=0,max=q.p;
+ if(q.id==='e'){const a=mark('pe',near(num($('pe').value),q.x));sug=q.pts(a,yn===q.yn)}
+ else if(q.id==='f'){let c=0;q.ans.forEach((a,i)=>{if(mark('pf'+i,Math.abs(num($('pf'+i).value)-a)<1e-6))c++});sug=c*2+(c===4?3:0)}
+ else{const a=mark('p'+q.id,near(num($('p'+q.id).value),q.x));let k=false;if(q.k){k=mark(`p${q.id}V`,Math.abs(num($(`p${q.id}V`).value)-q.k[0])<1e-6)&&mark(`p${q.id}P`,Math.abs(num($(`p${q.id}P`).value)-q.k[1])<1e-6);mark(`p${q.id}P`,Math.abs(num($(`p${q.id}P`).value)-q.k[1])<1e-6)}sug=q.pts?q.pts(a,k):(a?1:0)}
+ $('s'+q.id).innerHTML=`<b>Lahendus:</b><ul class="steps">${stepsHTML(q.sol,false)}</ul><label style="display:flex;gap:8px;align-items:center;font-weight:800;margin-top:6px">Punktid: <select data-p="${q.id}">${Array.from({length:max+1},(_,i)=>`<option ${i===sug?'selected':''}>${i}</option>`).join('')}</select> / ${max}</label>`});
+ $('vfm').style.display='block';$('vfm').innerHTML=`<label style="display:flex;gap:8px;align-items:center;font-weight:800">Punktid: <select data-p="v"><option>0</option><option>1</option><option selected>2</option></select> / 2</label>`;grade()}
+function grade(){let s=0,extra=0;document.querySelectorAll('[data-p]').forEach(x=>{if(x.dataset.p==='g')extra=+x.value;else s+=+x.value});const p=Math.round(s/54*100);
+ $('res').innerHTML=`Kokku ${s} / 54 punkti${extra?' + 1 lisapunkt':''} → <b>${p}%</b><div style="font-size:16px;font-family:Nunito;margin-top:6px">Eelmine kord 19/54 (35%). Leht pakub punkte vastuste järgi – muuda neid, kui vormistus või käik oli puudulik.</div>`}
+let left=2700,iv=null;
+const show=()=>{const m=Math.floor(left/60),s=left%60;$('tm').textContent=`${m}:${String(s).padStart(2,'0')}`;$('tm').style.color=left<=120?'var(--bad)':''};
+const stop=()=>{clearInterval(iv);iv=null};
+$('fin').addEventListener('click',()=>{finish();$('paper').classList.add('done');stop();$('res').scrollIntoView({block:'nearest'})});
+$('paper').addEventListener('change',e=>{if(e.target.dataset.p!==undefined)grade()});
+$('tRes').addEventListener('click',()=>{document.querySelectorAll('#paper input.num').forEach(t=>{t.value='';t.className='num'});yn=null;document.querySelectorAll('#pyn button').forEach(x=>x.classList.remove('on'));$('paper').classList.remove('done');$('vfm').style.display='none';stop();left=2700;show();$('tmB').textContent='Käivita taimer'});
+$('tmB').addEventListener('click',()=>{if(iv){stop();$('tmB').textContent='Jätka'}else{iv=setInterval(()=>{if(left>0){left--;show()}else{stop();$('tm').textContent='Aeg läbi!'}},1000);$('tmB').textContent='Paus'}});show();
+
+/* ---------- plaan ---------- */
+const PL=[['P 13.12','Loe „Mis läks valesti“ ja mängi kaalumängu 3 võrrandit','15 min'],['E 14.12','Reeglid + töö ülesanded 1a–1d sammhaaval läbi (enne ise paberil!)','25 min'],['E 14.12','Kiirküsimused – kõik õigeks','10 min'],['T 15.12','Võrrandi treener: igal tasemel 3 õiget järjest koos kontrolliga','40 min'],['K 16.12','Võrdeline jaotamine 3 ülesannet + tekstülesanded 3 ülesannet','25 min'],['K 16.12','Proovikontrolltöö paberil, ilma vaatamata','45 min'],['K 16.12','Valesti läinud ülesanded uuesti läbi','15 min'],['N 17.12','Hommikul kordamisleht','5 min']];
+let st=[];try{st=JSON.parse(localStorage.getItem('mat3plan')||'[]')}catch(e){st=[]}
+$('pl').innerHTML=PL.map((p,i)=>`<label class="pl"><input type="checkbox" data-k="${i}" ${st[i]?'checked':''}><b>${p[0]}</b><span>${p[1]}</span><em>${p[2]}</em></label>`).join('');
+$('pl').addEventListener('change',()=>{try{localStorage.setItem('mat3plan',JSON.stringify([...document.querySelectorAll('#pl input')].map(x=>x.checked)))}catch(e){}});
+}
+</script>
+</body>
+</html>
